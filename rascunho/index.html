@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>GordoCell | Seu próximo celular, sem surpresa</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=DM+Sans:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+  <header class="topo">
+    <a class="marca" href="#inicio" aria-label="GordoCell, início"><b>G</b>gordocell<i>.</i></a>
+    <nav aria-label="Seções">
+      <a href="#conserto">Consertos</a>
+      <a href="#celulares">Novos</a>
+      <a href="seminovos.html">Seminovos</a>
+      <a href="#garantia">Garantia</a>
+      <a href="#duvidas">Dúvidas</a>
+      <a href="#contato">Contato</a>
+    </nav>
+  </header>
+
+  <main class="jornada">
+    <div class="historia">
+      <div class="faixa" aria-hidden="true"></div>
+
+      <section class="momento inicio" id="inicio" data-cena="vitrine">
+        <h1>Seu próximo celular, <em>sem surpresa.</em></h1>
+        <p>Novos, seminovos e recondicionados. E se o seu atual precisar de cuidado, a gente busca, conserta e leva de volta, em toda a cidade de São Paulo.</p>
+        <div class="caminhos">
+          <a class="botao" href="#celulares">Explorar celulares</a>
+          <a class="botao vazado" href="#conserto">Meu celular precisa de conserto</a>
+        </div>
+        <figure class="so-no-celular abertura-foto">
+          <img src="fotos/novo-galaxy.jpg" alt="Galaxy de frente e de costas sobre uma mesa" width="800" height="450">
+          <figcaption>Imagem ilustrativa</figcaption>
+        </figure>
+      </section>
+
+      <section class="momento" id="conserto" data-cena="pedido">
+        <h2>Quebrou? A gente olha.</h2>
+        <p>Marque o que aconteceu e a mensagem para o WhatsApp fica pronta.</p>
+        <form id="formulario-conserto">
+          <label class="campo">Seu aparelho
+            <select name="aparelho">
+              <option value="">Escolha</option>
+              <option value="iPhone">iPhone</option>
+              <option value="Samsung Galaxy">Samsung Galaxy</option>
+              <option value="Motorola">Motorola</option>
+              <option value="Xiaomi / Redmi">Xiaomi / Redmi</option>
+              <option value="celular">Outro aparelho</option>
+            </select>
+          </label>
+          <fieldset class="opcoes">
+            <legend>O que precisa de atenção?</legend>
+            <label class="opcao"><input type="checkbox" name="problema" value="tela"><span>Tela</span></label>
+            <label class="opcao"><input type="checkbox" name="problema" value="bateria"><span>Bateria</span></label>
+            <label class="opcao"><input type="checkbox" name="problema" value="placa"><span>Placa</span></label>
+            <label class="opcao"><input type="checkbox" name="problema" value="conector de carga"><span>Conector de carga</span></label>
+            <label class="opcao"><input type="checkbox" name="problema" value="câmera"><span>Câmera</span></label>
+            <label class="opcao"><input type="checkbox" name="problema" value="outro problema"><span>Outro problema</span></label>
+          </fieldset>
+          <label class="campo">Conte em poucas palavras (se quiser)
+            <input type="text" name="detalhe" maxlength="80" autocomplete="off">
+          </label>
+          <label class="campo">Seu bairro (se quiser)
+            <input type="text" name="bairro" maxlength="60" autocomplete="off">
+          </label>
+        </form>
+        <p>A busca e o orçamento são cobrados, com valor informado na conversa. O orçamento é descontado se você aprovar o reparo.</p>
+        <p class="alerta">Não envie senha, código de desbloqueio ou IMEI.</p>
+        <div class="envio">
+          <p class="balao meu" data-mensagem></p>
+          <p class="so-leitor" id="aviso-mensagem" aria-live="polite"></p>
+          <a class="botao zap" data-enviar target="_blank" rel="noopener" href="https://wa.me/5511988468333">Enviar no WhatsApp</a>
+        </div>
+      </section>
+
+      <section class="momento etapa" data-cena="busca">
+        <h2><span class="numero">1.</span> A gente busca</h2>
+        <p>Você escolhe o horário, e a gente busca o aparelho de 1 a 2 horas depois do combinado, conforme a região da cidade de São Paulo. O valor da busca a gente informa na conversa.</p>
+      </section>
+
+      <section class="momento etapa" data-cena="reparo">
+        <h2><span class="numero">2.</span> Você aprova antes do reparo</h2>
+        <p>A loja avalia o aparelho e envia o orçamento. O orçamento é cobrado, com valor conforme o aparelho (a gente informa no WhatsApp), e é descontado se você aprovar o reparo. O conserto só começa depois do seu sim.</p>
+        <figure class="so-no-celular">
+          <img src="fotos/bancada-reparo.jpg" alt="Mãos de um técnico segurando a placa de um celular aberto" loading="lazy" width="800" height="1422">
+          <figcaption>Imagem ilustrativa</figcaption>
+        </figure>
+      </section>
+
+      <section class="momento etapa" data-cena="entrega">
+        <h2><span class="numero">3.</span> Volta para a sua mão</h2>
+        <p>Levamos de volta no endereço combinado, com 3 meses de garantia no conserto.</p>
+      </section>
+
+      <section class="momento loja" id="celulares" data-cena="loja">
+        <h2>Encontre o seu.</h2>
+        <p>Novos das marcas mais procuradas, e seminovos e recondicionados. Valor, condição e disponibilidade a loja confirma pelo WhatsApp antes de fechar.</p>
+        <h3>Novos</h3>
+        <p class="dica">Escolha o modelo e a mensagem pedindo o valor abre pronta no WhatsApp.</p>
+        <ul class="marcas">
+          <li data-marca="iPhone" data-foto="fotos/novo-iphone.jpg" data-modelos="iPhone 18 Pro Max|iPhone 18 Pro|iPhone 17"></li>
+          <li data-marca="Samsung Galaxy" data-foto="fotos/novo-galaxy.jpg" data-modelos="Galaxy S26 Ultra|Galaxy S26|Galaxy A57"></li>
+          <li data-marca="Redmi" data-foto="fotos/novo-redmi.jpg" data-modelos="Redmi Note 15 Pro 5G|Redmi Note 15 5G|Redmi Note 15 4G"></li>
+        </ul>
+        <p class="alerta">Fotos ilustrativas: o aparelho da foto pode não ser o modelo da lista.</p>
+        <div class="chamada-seminovos">
+          <img src="fotos/iphone-verde.jpg" alt="iPhone 13 verde, imagem ilustrativa" loading="lazy" width="800" height="1067">
+          <h3>Procurando seminovo ou recondicionado?</h3>
+          <p>Todos com 3 meses de garantia e a condição informada antes de fechar.</p>
+          <a class="botao" href="seminovos.html">Ver seminovos e recondicionados</a>
+        </div>
+      </section>
+
+      <section class="momento" id="garantia" data-cena="garantia">
+        <h2>Antes de fechar, você sabe.</h2>
+        <p>Seminovos, recondicionados e consertos têm 3 meses de garantia. O estado de cada aparelho a loja informa pelo WhatsApp antes de você fechar.</p>
+        <dl class="confirmar">
+          <dt>Condição</dt><dd>Estado do aparelho, acessórios incluídos e funcionamento.</dd>
+          <dt>Garantia</dt><dd>3 meses em seminovos, recondicionados e consertos, com as condições apresentadas antes de concluir.</dd>
+          <dt>Assistência</dt><dd>Orçamento cobrado conforme o aparelho e descontado se o reparo for feito. O conserto só começa depois da sua aprovação.</dd>
+        </dl>
+        <p class="dica">Pergunte antes de fechar:</p>
+        <div class="caminhos perguntas-rapidas">
+          <a class="botao vazado" data-pergunta="Como está a bateria do aparelho?" target="_blank" rel="noopener" href="https://wa.me/5511988468333">Como está a bateria?</a>
+          <a class="botao vazado" data-pergunta="O aparelho tem marca de uso?" target="_blank" rel="noopener" href="https://wa.me/5511988468333">Tem marca de uso?</a>
+          <a class="botao vazado" data-pergunta="Qual é a garantia do aparelho?" target="_blank" rel="noopener" href="https://wa.me/5511988468333">Qual é a garantia?</a>
+        </div>
+      </section>
+
+      <section class="momento" id="duvidas" data-cena="garantia">
+        <h2>Tudo às claras.</h2>
+        <div class="perguntas">
+          <details><summary>Qual a diferença entre seminovo e recondicionado?</summary><p>Seminovo é um aparelho de segunda mão. Recondicionado passa por avaliação e preparação antes de voltar à venda. A loja informa a condição de cada um antes de fechar.</p></details>
+          <details><summary>Como sei a condição do celular antes de comprar?</summary><p>Pergunte pelo WhatsApp: a loja informa estado de conservação, bateria quando verificada, acessórios, garantia e disponibilidade antes de fechar.</p></details>
+          <details><summary>Como funciona o orçamento do conserto?</summary><p>Conte o aparelho e o defeito pelo WhatsApp. O orçamento é cobrado, com valor conforme o aparelho, e é descontado se você aprovar o reparo. O conserto só começa depois do seu sim e tem 3 meses de garantia.</p></details>
+          <details><summary>Posso pagar direto pelo site?</summary><p>Não. O pedido vai pelo WhatsApp e o pagamento é combinado com a loja.</p></details>
+        </div>
+      </section>
+
+      <section class="momento fim" id="contato" data-cena="contato">
+        <h2>Vamos resolver?</h2>
+        <p>Atendimento pelo WhatsApp de segunda a sábado, das 9h às 18h, com resposta em 10 a 15 minutos. Leva e traz em toda a cidade de São Paulo.</p>
+        <div class="caminhos">
+          <a class="botao zap" target="_blank" rel="noopener" href="https://wa.me/5511988468333?text=Oi!%20Quero%20comprar%20um%20celular.">Quero um celular</a>
+          <a class="botao vazado" href="#conserto">Preciso de conserto</a>
+        </div>
+      </section>
+    </div>
+
+    <!-- espelho visual: tudo que ele faz também existe no texto, então fica fora do teclado e do leitor de tela -->
+    <div class="palco" aria-hidden="true">
+      <div class="aparelho">
+        <div class="tela">
+          <p class="conversa-nome">gordocell.</p>
+          <div class="cenas">
+            <div class="cena cheia ativa" data-nome="vitrine"><img src="fotos/iphone-verde.jpg" alt="iPhone 13 verde"><p class="aviso">Imagem ilustrativa</p></div>
+            <div class="cena" data-nome="pedido">
+              <p class="balao meu" data-mensagem></p>
+              <p class="aviso">Prévia da mensagem. Envie pelo botão ao lado.</p>
+            </div>
+            <div class="cena" data-nome="busca"><p class="balao">Qual horário fica bom para buscar?</p><p class="balao meu">Depois das 14h.</p><p class="aviso">Exemplo de conversa</p></div>
+            <div class="cena" data-nome="reparo"><img src="fotos/bancada-reparo.jpg" alt="" loading="lazy" width="800" height="1422"><p class="balao">Segue o orçamento. Podemos fazer?</p><p class="aviso">Imagem ilustrativa e exemplo de conversa</p></div>
+            <div class="cena" data-nome="entrega"><p class="balao">Seu aparelho está pronto. Levamos no mesmo endereço?</p><p class="balao meu">Pode sim.</p><p class="aviso">Exemplo de conversa</p></div>
+            <div class="cena" data-nome="loja">
+              <p class="ficha" id="ficha-escolhida"></p>
+              <p class="balao meu" id="mensagem-loja"></p>
+              <a class="botao zap" id="enviar-loja" tabindex="-1" target="_blank" rel="noopener" href="https://wa.me/5511988468333">Enviar no WhatsApp</a>
+            </div>
+            <div class="cena" data-nome="garantia">
+              <p class="conversa-titulo">Pergunte antes de fechar</p>
+              <p class="balao meu">Como está a bateria?</p><p class="balao meu">Tem marca de uso?</p><p class="balao meu">Qual é a garantia?</p>
+            </div>
+            <div class="cena" data-nome="contato"><p class="balao">Oi! Como a gente pode ajudar?</p><p class="aviso">Exemplo de conversa</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <a class="botao zap barra-zap" target="_blank" rel="noopener" href="https://wa.me/5511988468333?text=Oi!%20Vim%20pelo%20site%20da%20GordoCell.">Falar no WhatsApp</a>
+
+  <footer>
+    <p>GordoCell, São Paulo. Assistência independente, sem vínculo com os fabricantes. Teste com WhatsApp provisório.</p>
+    <p><a href="privacidade.html">Privacidade</a>. Fotos ilustrativas: Clint Bustrillos, Daba Sir, Evgeny Opanasenko, Nandaperin e Amanz (Unsplash) e Andrey Matveev (Pexels).</p>
+  </footer>
+
+  <script src="comum.js"></script>
+  <script src="interacao.js"></script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+# Repositório público (GitHub Pages): só o site sobe.
+# Anotações do negócio e configuração das ferramentas ficam só no computador.
+CLAUDE.md
+.impeccable/
+.claude/
+skills-lock.json
+desenhos/
+
+# saída do rascunho/gerar-previa.mjs
+rascunho/previa-*.html
+
+# originais grandes e foto recusada; o site usa as versões reduzidas
+rascunho/fotos/originais/
+rascunho/fotos/fundo-sao-paulo.jpg

@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Seminovos e recondicionados | GordoCell</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=DM+Sans:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+  <header class="topo">
+    <a class="marca" href="index.html" aria-label="GordoCell, início"><b>G</b>gordocell<i>.</i></a>
+    <nav aria-label="Seções">
+      <a href="index.html#conserto">Consertos</a>
+      <a href="index.html#celulares">Novos</a>
+      <a href="seminovos.html" aria-current="page">Seminovos</a>
+      <a href="index.html#garantia">Garantia</a>
+      <a href="index.html#contato">Contato</a>
+    </nav>
+  </header>
+
+  <main class="pagina">
+    <section class="momento loja" id="seminovos">
+      <h1>Seminovos e recondicionados.</h1>
+      <p>Todos com 3 meses de garantia. Seminovo é um aparelho de segunda mão; recondicionado passa por avaliação e preparação antes de voltar à venda. Valor, condição e disponibilidade a loja confirma pelo WhatsApp antes de fechar.</p>
+      <div class="filtros">
+        <fieldset class="opcoes">
+          <legend class="so-leitor">Condição</legend>
+          <label class="opcao"><input type="radio" name="condicao" value="" checked><span>Todos</span></label>
+          <label class="opcao"><input type="radio" name="condicao" value="seminovo"><span>Seminovos</span></label>
+          <label class="opcao"><input type="radio" name="condicao" value="recondicionado"><span>Recondicionados</span></label>
+        </fieldset>
+        <label class="campo">Buscar entre seminovos e recondicionados
+          <input type="search" id="busca-modelo">
+        </label>
+      </div>
+      <ul class="vitrine">
+        <li data-marca="Samsung" data-nome="Galaxy S22" data-condicao="recondicionado" data-foto="fotos/galaxy.jpg"></li>
+        <li data-marca="Apple" data-nome="iPhone 12" data-condicao="recondicionado"></li>
+        <li data-marca="Apple" data-nome="iPhone 13" data-condicao="seminovo" data-foto="fotos/iphone-verde.jpg"></li>
+        <li data-marca="Motorola" data-nome="Motorola Edge" data-condicao="seminovo"></li>
+      </ul>
+      <div id="sem-resultado" class="caminhos" role="status" hidden>
+        <p>Nenhum seminovo ou recondicionado com esse nome. Pode haver outro aparelho na loja, e os novos estão na <a href="index.html#celulares">página inicial</a>.</p>
+        <a class="botao zap" id="perguntar-outro" target="_blank" rel="noopener" href="https://wa.me/5511988468333">Perguntar no WhatsApp</a>
+        <button type="button" class="botao vazado" id="ver-todos">Ver todos</button>
+      </div>
+      <p class="alerta">Fotos ilustrativas. A do Galaxy S22 mostra o S22 Ultra.</p>
+      <p class="dica" id="perguntas-sobre">Pergunte antes de fechar:</p>
+      <div class="caminhos perguntas-rapidas">
+        <a class="botao vazado" data-pergunta="Como está a bateria do aparelho?" target="_blank" rel="noopener" href="https://wa.me/5511988468333">Como está a bateria?</a>
+        <a class="botao vazado" data-pergunta="O aparelho tem marca de uso?" target="_blank" rel="noopener" href="https://wa.me/5511988468333">Tem marca de uso?</a>
+        <a class="botao vazado" data-pergunta="Qual é a garantia do aparelho?" target="_blank" rel="noopener" href="https://wa.me/5511988468333">Qual é a garantia?</a>
+      </div>
+    </section>
+  </main>
+
+  <a class="botao zap barra-zap visivel" target="_blank" rel="noopener" href="https://wa.me/5511988468333?text=Oi!%20Vim%20pelo%20site%20e%20quero%20um%20seminovo.">Falar no WhatsApp</a>
+
+  <footer>
+    <p>GordoCell, São Paulo. Assistência independente, sem vínculo com os fabricantes. Teste com WhatsApp provisório.</p>
+    <p><a href="privacidade.html">Privacidade</a>. Fotos ilustrativas: Clint Bustrillos, Daba Sir, Evgeny Opanasenko, Nandaperin e Amanz (Unsplash) e Andrey Matveev (Pexels).</p>
+  </footer>
+
+  <script src="comum.js"></script>
+  <script src="seminovos.js"></script>
+</body>
+</html>

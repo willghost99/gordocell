@@ -1,0 +1,202 @@
+:root {
+  --gelo: #f5f6f2; --tinta: #1d232b; --cinza: #545c66; --azul: #3157e0; --menta: #dcede3; --coral: #ee7048; --zap: #25c562;
+  --margem: clamp(1.25rem, 7vw, 7rem); --progresso: 0;
+  --moldura: linear-gradient(145deg, #9aa3ab, #1d232b 28%, #0b0f13 72%, #747e87); --tela: #eef1ee;
+}
+::selection { background: rgb(49 87 224 / 0.2); }
+input, select { caret-color: var(--azul); accent-color: var(--azul); }
+a { text-underline-offset: 0.2em; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+[hidden] { display: none !important; }
+html { scroll-behavior: smooth; }
+
+/* um fundo só, do topo ao rodapé: nenhuma seção pinta o próprio */
+body {
+  color: var(--tinta); font: 1.0625rem/1.55 "DM Sans", sans-serif;
+  background: linear-gradient(180deg, var(--gelo) 0%, var(--menta) 24%, #e7eefc 44%, var(--gelo) 62%, var(--menta) 84%, var(--gelo) 100%) var(--gelo);
+}
+h1, h2, h3, .marca, .conversa-nome { font-family: "Bricolage Grotesque", sans-serif; font-weight: 800; }
+h1, h2 { line-height: 1.02; letter-spacing: -0.02em; text-wrap: balance; }
+h1 { font-size: clamp(2.75rem, 5.6vw, 5rem); }
+h1 em { font-style: normal; color: var(--azul); }
+h2 { font-size: clamp(2rem, 4vw, 3.5rem); }
+a { color: inherit; }
+img { max-width: 100%; height: auto; }
+:focus-visible { outline: 3px solid var(--azul); outline-offset: 3px; }
+
+.topo { position: sticky; top: 0; z-index: 10; background: rgb(245 246 242 / 0.88); backdrop-filter: blur(10px); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.5rem 1.5rem; padding: 1.25rem var(--margem); }
+.topo a { text-decoration: none; }
+.topo nav { display: flex; flex-wrap: wrap; gap: 0.25rem 1.5rem; }
+.topo nav a { padding: 0.4rem 0; }
+.topo nav a[aria-current] { color: var(--azul); box-shadow: inset 0 -2px 0 var(--azul); }
+.marca { display: flex; align-items: center; font-size: 1.6rem; }
+.marca b { display: grid; place-items: center; width: 2rem; height: 2rem; margin-right: 0.5rem; border-radius: 50%; background: var(--azul); color: #fff; font-size: 1.1rem; }
+.marca i { font-style: normal; color: var(--coral); }
+
+.jornada { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); column-gap: 2.5rem; padding: 0 var(--margem); }
+.historia { position: relative; padding-left: 2.5rem; }
+.faixa, .faixa::after { position: absolute; left: 0; bottom: 0; width: 3px; }
+.faixa { top: 7rem; background: rgb(29 35 43 / 0.1); }
+.faixa::after { content: ""; top: 0; background: var(--azul); transform-origin: top; transform: scaleY(var(--progresso)); }
+
+.momento { min-height: 85svh; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 1.1rem; padding: 3rem 0; scroll-margin-top: 4.5rem; }
+.momento > p { max-width: 32rem; font-size: 1.2rem; color: var(--cinza); }
+.inicio { min-height: calc(100svh - 4.5rem); }
+/* as três etapas do leva e traz são curtas: menos altura */
+.etapa { min-height: 40svh; }
+.numero { color: var(--azul); }
+p { text-wrap: pretty; }
+/* no desktop o aparelho já mostra a mensagem; aqui ela fica só para leitor de tela, e o botão continua no teclado */
+.envio { display: grid; gap: 0.8rem; justify-items: start; }
+.fim { min-height: 70svh; }
+.so-no-celular { display: none; }
+.so-leitor, .envio .balao { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.momento > .alerta { font-size: 0.9rem; }
+
+.caminhos { display: flex; flex-wrap: wrap; gap: 0.8rem; margin-top: 0.75rem; }
+.botao { display: inline-block; text-align: center; text-decoration: none; font: inherit; font-weight: 600; cursor: pointer; background: var(--tinta); color: #fff; border: 2px solid var(--tinta); border-radius: 2rem; padding: 0.85rem 1.5rem; transition: background-color 0.2s, border-color 0.2s, color 0.2s; }
+.botao.vazado { background: transparent; color: var(--tinta); }
+.botao.zap { background: var(--zap); border-color: var(--zap); color: #06210f; }.botao:hover { background: #343d49; border-color: #343d49; }
+.botao.vazado:hover { background: var(--tinta); border-color: var(--tinta); color: #fff; }
+.botao.zap:hover { background: #1fae55; border-color: #1fae55; }
+.opcao:hover span { border-color: var(--tinta); }
+
+#formulario-conserto { display: grid; gap: 1.1rem; width: min(100%, 34rem); }
+.campo { display: grid; gap: 0.35rem; font-weight: 600; }
+.campo select, .campo input { font: inherit; min-width: 0; color: var(--tinta); background: #fff; border: 1px solid rgb(29 35 43 / 0.18); border-radius: 0.7rem; padding: 0.7rem 0.9rem; }
+.opcoes { border: 0; display: flex; flex-wrap: wrap; gap: 0.55rem; }
+.opcoes legend { font-weight: 600; margin-bottom: 0.55rem; }
+.opcao { position: relative; cursor: pointer; }
+.opcao input { position: absolute; opacity: 0; }
+.opcao span { display: block; padding: 0.55rem 1rem; border-radius: 2rem; background: #fff; border: 1px solid rgb(29 35 43 / 0.18); }
+.opcao input:checked + span { background: var(--tinta); border-color: var(--tinta); color: #fff; }
+.opcao input:focus-visible + span { outline: 3px solid var(--azul); outline-offset: 2px; }
+
+.loja { justify-content: flex-start; padding-top: 6rem; }
+.loja h3 { font-size: 1.6rem; margin-top: 1.5rem; }
+.dica { color: var(--cinza); margin-top: -0.6rem; }
+.confirmar + .dica { margin-top: 0.9rem; }
+.perguntas-rapidas { margin-top: 0; }
+.perguntas-rapidas .botao { padding: 0.6rem 1.1rem; font-size: 0.95rem; border-color: var(--zap); }
+/* sinal único de "abre no WhatsApp": sublinhado verde em todo link que leva ao app */
+.link-zap { text-decoration: underline 2px var(--zap); }
+.marcas { list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; width: min(100%, 44rem); }
+.marcas li { display: grid; align-content: start; gap: 0.15rem; padding: 0.75rem 1rem 1rem; background: #fff; border-radius: 1.25rem; box-shadow: 0 1px 3px rgb(29 35 43 / 0.1); }
+.marcas img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 0.9rem; margin-bottom: 0.5rem; }
+.marcas strong { font: 600 1.3rem "Bricolage Grotesque", sans-serif; margin-bottom: 0.2rem; }
+.marcas a { font-weight: 600; color: var(--azul); padding: 0.6rem 0; }
+.marcas a:last-child { color: var(--cinza); }
+.marcas li:hover, .marcas li:focus-within { box-shadow: 0 0 0 2px var(--azul), 0 1px 3px rgb(29 35 43 / 0.1); }
+.vitrine li:hover, .vitrine li:focus-within { background: rgb(49 87 224 / 0.06); }
+/* hierarquia: o iPhone, o mais procurado, ocupa a linha inteira com foto ao lado */
+.marcas li:first-child { grid-column: 1 / -1; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); column-gap: 1.25rem; }
+.marcas li:first-child img { grid-row: 1 / span 6; aspect-ratio: 1; align-self: start; margin: 0; object-position: 50% 60%; }
+.marcas li:first-child > :not(img) { grid-column: 2; }
+.marcas li:first-child strong { font-size: 1.6rem; }
+/* chamada para seminovos.html, no mesmo cartão branco dos novos */
+.chamada-seminovos { display: grid; grid-template-columns: 9rem minmax(0, 1fr); gap: 0.5rem 1.25rem; align-items: center; width: min(100%, 44rem); margin-top: 1.5rem; padding: 1rem; background: #fff; border-radius: 1.25rem; box-shadow: 0 1px 3px rgb(29 35 43 / 0.1); }
+.chamada-seminovos img { grid-row: 1 / span 3; width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 0.9rem; }
+.loja .chamada-seminovos h3 { margin-top: 0; font-size: 1.5rem; line-height: 1.1; }
+.chamada-seminovos p { color: var(--cinza); }
+.chamada-seminovos .botao { justify-self: start; }
+/* no tablet a coluna da loja é estreita mesmo com a tela larga: mede a coluna, não a tela */
+.loja { container-type: inline-size; }
+@container (max-width: 30rem) {
+  .chamada-seminovos { grid-template-columns: 6rem minmax(0, 1fr); }
+  .chamada-seminovos img { grid-row: 1 / span 2; }
+  .loja .chamada-seminovos h3 { font-size: 1.25rem; }
+  .chamada-seminovos .botao { grid-column: 1 / -1; justify-self: stretch; }
+}
+.ficha { flex: 1; display: grid; place-content: center; text-align: center; white-space: pre-line; font: 800 1.5rem/1.2 "Bricolage Grotesque", sans-serif; color: var(--tinta); background: #fff; border-radius: 1rem; }
+#sem-resultado { align-items: center; }
+.filtros { display: grid; gap: 1rem; width: min(100%, 36rem); }
+.vitrine { list-style: none; width: min(100%, 36rem); border-top: 2px solid var(--tinta); }
+.vitrine li { display: grid; grid-template-columns: 4.5rem minmax(0, 1fr) auto; gap: 0 1rem; align-items: center; padding: 1rem 0; border-bottom: 1px solid rgb(29 35 43 / 0.15); }
+.vitrine .miniatura { grid-row: 1 / span 2; width: 4.5rem; height: 4.5rem; object-fit: cover; border-radius: 0.8rem; background: #fff; display: grid; place-items: center; text-align: center; font-size: 0.7rem; line-height: 1.2; color: var(--cinza); }
+.vitrine strong { font: 600 1.4rem "Bricolage Grotesque", sans-serif; }
+.vitrine span:not(.miniatura) { grid-column: 2; font-size: 0.95rem; color: var(--cinza); }
+.vitrine a { grid-column: 3; grid-row: 1 / span 2; font-weight: 600; color: var(--azul); padding: 0.6rem 0; }
+
+.confirmar { display: grid; gap: 0.25rem; width: min(100%, 34rem); }
+.confirmar dt { font: 600 1.35rem "Bricolage Grotesque", sans-serif; margin-top: 1rem; }
+.confirmar dd { color: var(--cinza); }
+.perguntas { width: min(100%, 36rem); border-top: 1px solid rgb(29 35 43 / 0.2); }
+details { border-bottom: 1px solid rgb(29 35 43 / 0.2); }
+summary { cursor: pointer; font-weight: 600; font-size: 1.15rem; padding: 1.1rem 0; }
+details p { color: var(--cinza); padding-bottom: 1.1rem; }
+
+/* 8rem a menos que a tela: o rodapé cabe embaixo sem empurrar o aparelho para trás do menu */
+.palco { position: sticky; top: 4.5rem; height: calc(100svh - 12.5rem); align-self: start; display: grid; place-items: center; perspective: 1400px; }
+.aparelho {
+  width: min(20rem, 100%, calc((100svh - 14rem) / 2.1)); padding: 0.65rem; border-radius: 3rem;
+  background: var(--moldura);
+  box-shadow: -0.75rem 2rem 3rem rgb(29 55 70 / 0.26), inset 0 0 0 1px rgb(255 255 255 / 0.3);
+  transform: rotateY(-12deg) rotateX(3deg);
+}
+.tela { aspect-ratio: 9 / 18.5; display: flex; flex-direction: column; border-radius: 2.4rem; overflow: hidden; background: #fff; }
+.conversa-nome { font-size: 1.15rem; padding: 1.75rem 1.25rem 0.75rem; border-bottom: 1px solid rgb(29 35 43 / 0.1); }
+.conversa-titulo { font-weight: 600; }
+.cenas { position: relative; flex: 1; }
+.cena { position: absolute; inset: 0; display: flex; flex-direction: column; gap: 0.7rem; padding: 1rem; background: var(--tela); opacity: 0; visibility: hidden; transform: translateY(1.5rem); transition: opacity 0.45s, transform 0.45s, visibility 0s 0.45s; }
+.cena.ativa { opacity: 1; visibility: visible; transform: none; transition: opacity 0.45s, transform 0.45s; }
+.cena img { width: 100%; flex: 1; min-height: 0; object-fit: cover; border-radius: 1rem; }
+.cena.cheia { padding: 0.6rem; }
+.balao { align-self: flex-start; max-width: 90%; padding: 0.7rem 0.9rem; border-radius: 1rem 1rem 1rem 0.2rem; background: #fff; color: var(--tinta); white-space: pre-line; overflow-wrap: anywhere; font-size: 0.95rem; box-shadow: 0 1px 2px rgb(0 0 0 / 0.12); }
+.balao.meu { align-self: flex-end; background: #d9fdd3; border-radius: 1rem 1rem 0.2rem 1rem; }
+.aviso { margin-top: auto; font-size: 0.75rem; color: var(--cinza); text-align: center; }
+.cena .botao { margin-top: auto; }
+
+footer { padding: 3rem var(--margem) 2rem; font-size: 0.85rem; color: var(--cinza); }
+.barra-zap { display: none; }
+
+/* páginas de uma coluna, sem o aparelho desenhado */
+.pagina { padding: 0 var(--margem); }
+.pagina .momento { min-height: 0; padding-bottom: 1rem; }
+
+.texto-legal { max-width: 40rem; margin: 0 auto; padding: 3rem 1.25rem; display: grid; gap: 1rem; }
+
+@media (max-width: 48rem) {
+  .jornada { display: flex; flex-direction: column; }
+  .historia { display: contents; }
+  .faixa { display: none; }
+  /* menu preso numa linha só, com rolagem lateral; o esmaecido à direita mostra que tem mais */
+  .topo { padding-block: 0.6rem 0.2rem; }
+  .topo nav { width: 100%; flex-wrap: nowrap; overflow-x: auto; gap: 1.25rem; scrollbar-width: none; mask-image: linear-gradient(to right, #000 80%, transparent); }
+  .topo nav a { flex: none; }
+  .momento { min-height: 0; padding: 3.5rem 0; scroll-margin-top: 6rem; }
+  .momento.inicio { min-height: 0; padding: 1.5rem 0 1rem; }
+  .loja { padding-top: 3.5rem; }
+  .marcas img { aspect-ratio: 16 / 9; }
+  /* no celular o aparelho grande empurrava o formulário; ele volta compacto em volta do envio do conserto */
+  .palco { display: none; }
+  .envio {
+    width: min(18rem, 100%); justify-self: center; align-self: center; justify-items: stretch; margin-top: 0.5rem; padding: 1rem 0.9rem 0.9rem;
+    border: 0.55rem solid transparent; border-radius: 2.5rem;
+    background: linear-gradient(var(--tela), var(--tela)) padding-box, var(--moldura) border-box;
+    box-shadow: -1rem 1.5rem 2.5rem rgb(29 55 70 / 0.22);
+    transform: perspective(1400px) rotateY(-6deg);
+  }
+  .envio::before { content: "gordocell."; font: 800 1rem "Bricolage Grotesque", sans-serif; padding-bottom: 0.6rem; border-bottom: 1px solid rgb(29 35 43 / 0.1); }
+  .envio .balao { position: static; width: auto; height: auto; overflow: visible; clip-path: none; justify-self: end; }
+  figure.so-no-celular { display: grid; gap: 0.4rem; width: 100%; }
+  figure.so-no-celular img { display: block; width: 100%; max-height: 26rem; object-fit: cover; border-radius: 1.25rem; }
+  figcaption { font-size: 0.8rem; color: var(--cinza); }
+  /* a abertura do celular mostra produto, na mesma moldura do envio */
+  .abertura-foto img { max-height: 15rem; border: 0.45rem solid transparent; background: var(--moldura) border-box; }
+  /* atalho ao alcance do polegar: some na abertura e no conserto, que já têm botão verde */
+  .barra-zap { display: block; position: fixed; left: 1rem; right: 1rem; bottom: 1rem; z-index: 10; box-shadow: 0 0.5rem 1.5rem rgb(29 35 43 / 0.25); transform: translateY(calc(100% + 1.5rem)); visibility: hidden; transition: transform 0.3s, visibility 0s 0.3s, background-color 0.2s, border-color 0.2s; }
+  .barra-zap.visivel { transform: none; visibility: visible; transition: transform 0.3s, background-color 0.2s, border-color 0.2s; }
+  footer { padding-bottom: 6rem; }
+}
+
+@media (max-width: 30rem) {
+  .marcas { grid-template-columns: minmax(0, 1fr); }
+  .marcas li { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); column-gap: 1rem; }
+  .marcas li img { grid-row: 1 / span 6; aspect-ratio: 1; align-self: start; margin: 0; }
+  .marcas li > :not(img) { grid-column: 2; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .cena, .barra-zap { transform: none; transition: none !important; }
+}

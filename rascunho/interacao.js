@@ -1,0 +1,108 @@
+/* pedido de conserto (linkWhatsapp e os outros ajudantes vêm de comum.js) */
+const formulario = document.getElementById("formulario-conserto");
+const avisoLeitor = document.getElementById("aviso-mensagem");
+
+function montarPedido() {
+  const dados = new FormData(formulario);
+  const detalhe = dados.get("detalhe").trim().replace(/[.!?\s]+$/, "");
+  // com detalhe escrito, "outro problema" na lista só repete a informação
+  const problemas = dados.getAll("problema").filter((problema) => !(detalhe && problema === "outro problema"));
+  const bairro = dados.get("bairro").trim();
+  const linhas = [`Oi! Quero consertar meu ${dados.get("aparelho") || "celular"} com o leva e traz.`];
+  if (problemas.length) linhas.push(`Precisa de atenção: ${problemas.join(", ")}.`);
+  if (detalhe) linhas.push(`Detalhe: ${detalhe}.`);
+  if (bairro) linhas.push(`Estou no bairro ${bairro}.`);
+  return linhas.join("\n");
+}
+
+function atualizarPedido() {
+  const mensagem = montarPedido();
+  document.querySelectorAll("[data-mensagem]").forEach((balao) => (balao.textContent = mensagem));
+  document.querySelectorAll("[data-enviar]").forEach((link) => (link.href = linkWhatsapp(mensagem)));
+}
+
+formulario.addEventListener("input", atualizarPedido);
+// o leitor de tela ouve a mensagem quando uma escolha termina, não a cada tecla
+formulario.addEventListener("change", () => (avisoLeitor.textContent = `Mensagem atualizada: ${montarPedido()}`));
+formulario.addEventListener("submit", (evento) => evento.preventDefault());
+atualizarPedido();
+
+/* loja: novos por marca; o aparelho mostra o que foi apontado (seminovos ficam em seminovos.html) */
+function escolher(mensagem, ficha) {
+  document.getElementById("mensagem-loja").textContent = mensagem;
+  document.getElementById("enviar-loja").href = linkWhatsapp(mensagem);
+  document.getElementById("ficha-escolhida").textContent = ficha;
+}
+
+const mensagemMarca = (marca) => `Oi! Quero um ${marca} novo. Quais modelos vocês têm?`;
+const marcas = [...document.querySelectorAll(".marcas li")];
+
+marcas.forEach((cartao) => {
+  const { marca, foto, modelos } = cartao.dataset;
+  const titulo = document.createElement("strong");
+  titulo.textContent = marca;
+  const links = modelos.split("|").map((modelo) => {
+    const mensagem = `Oi! Quero um ${modelo} novo. Qual o valor?`;
+    const link = linkZap(modelo, mensagem, `Pedir valor do ${modelo} novo no WhatsApp`);
+    aoApontar(link, () => escolher(mensagem, `${modelo}\nNovo`));
+    return link;
+  });
+  const outro = linkZap("Outro modelo", mensagemMarca(marca), `Perguntar por outro ${marca} novo no WhatsApp`);
+  aoApontar(outro, () => escolher(mensagemMarca(marca), `${marca}\nNovo`));
+  cartao.append(criarFoto(foto, `Imagem ilustrativa de um ${marca}`), titulo, ...links, outro);
+  // só o ponteiro: o foco do teclado já cai num link, que mostra a mensagem do modelo
+  cartao.addEventListener("pointerenter", () => escolher(mensagemMarca(marca), `${marca}\nNovo`));
+});
+escolher(mensagemMarca(marcas[0].dataset.marca), `${marcas[0].dataset.marca}\nNovo`);
+
+atualizarPerguntas();
+
+/* menu marca a seção em que a pessoa está (as etapas sem id mantêm a última marcada) */
+const menu = document.querySelector(".topo nav");
+const linksMenu = [...menu.querySelectorAll("a")];
+const observadorMenu = new IntersectionObserver(
+  (entradas) => {
+    entradas.filter((entrada) => entrada.isIntersecting).forEach(({ target }) => {
+      linksMenu.forEach((link) => {
+        if (link.hash !== `#${target.id}`) return link.removeAttribute("aria-current");
+        link.setAttribute("aria-current", "location");
+        // no celular o menu rola de lado: traz o item marcado para a vista
+        menu.scrollTo({ left: link.offsetLeft - menu.offsetLeft - 16, behavior: "smooth" });
+      });
+    });
+  },
+  { rootMargin: "-50% 0px -50% 0px" }
+);
+document.querySelectorAll(".momento[id]").forEach((secao) => observadorMenu.observe(secao));
+
+/* barra de WhatsApp do celular: aparece depois da abertura e some enquanto o conserto está na tela */
+const barraZap = document.querySelector(".barra-zap");
+const secoesNaTela = new Set();
+const observadorBarra = new IntersectionObserver((entradas) => {
+  entradas.forEach(({ target, isIntersecting }) => (isIntersecting ? secoesNaTela.add(target.id) : secoesNaTela.delete(target.id)));
+  barraZap.classList.toggle("visivel", secoesNaTela.size === 0);
+});
+["inicio", "conserto"].forEach((id) => observadorBarra.observe(document.getElementById(id)));
+
+/* o aparelho acompanha a rolagem; no celular ele não fica preso, então não troca */
+const aparelhoFixo = matchMedia("(min-width: 48.01rem)");
+const cenas = document.querySelectorAll(".cena");
+
+function mostrarCena(nome) {
+  cenas.forEach((cena) => cena.classList.toggle("ativa", cena.dataset.nome === nome));
+}
+
+const observador = new IntersectionObserver(
+  (entradas) => {
+    if (!aparelhoFixo.matches) return;
+    entradas.filter((entrada) => entrada.isIntersecting).forEach((entrada) => mostrarCena(entrada.target.dataset.cena));
+  },
+  { rootMargin: "-50% 0px -50% 0px" }
+);
+document.querySelectorAll("[data-cena]").forEach((momento) => observador.observe(momento));
+aparelhoFixo.addEventListener("change", () => mostrarCena("vitrine"));
+
+addEventListener("scroll", () => {
+  const total = document.documentElement.scrollHeight - innerHeight;
+  document.documentElement.style.setProperty("--progresso", Math.min(scrollY / total, 1));
+}, { passive: true });
