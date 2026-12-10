@@ -27,10 +27,8 @@ itens.forEach((item) => {
 });
 
 const opcoesCondicao = [...document.querySelectorAll('input[name="condicao"]')];
-opcoesCondicao.forEach((opcao) => {
-  const total = itens.filter((item) => !opcao.value || item.dataset.condicao === opcao.value).length;
-  opcao.nextElementSibling.append(` ${total}`);
-});
+opcoesCondicao.forEach((opcao) => (opcao.dataset.rotulo = opcao.nextElementSibling.textContent));
+const daCondicao = (item, condicao) => !condicao || item.dataset.condicao === condicao;
 
 const campoBusca = document.getElementById("busca-modelo");
 const simplificar = (texto) => texto.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
@@ -44,10 +42,17 @@ function combina(item, busca) {
 function filtrar() {
   const condicao = opcoesCondicao.find((opcao) => opcao.checked).value;
   const busca = campoBusca.value.trim();
-  itens.forEach((item) => {
-    item.hidden = !((!condicao || item.dataset.condicao === condicao) && combina(item, busca));
+  const achados = itens.filter((item) => combina(item, busca));
+  itens.forEach((item) => (item.hidden = !(achados.includes(item) && daCondicao(item, condicao))));
+  // a contagem de cada filtro acompanha a busca
+  opcoesCondicao.forEach((opcao) => {
+    opcao.nextElementSibling.textContent = `${opcao.dataset.rotulo} ${achados.filter((item) => daCondicao(item, opcao.value)).length}`;
   });
-  document.getElementById("sem-resultado").hidden = itens.some((item) => !item.hidden);
+  const visiveis = itens.filter((item) => !item.hidden).length;
+  document.getElementById("sem-resultado").hidden = visiveis > 0;
+  document.getElementById("aviso-fotos").hidden = visiveis === 0;
+  document.getElementById("resultado-busca").textContent =
+    visiveis === 0 ? "Nenhum aparelho encontrado." : `${visiveis} ${visiveis === 1 ? "aparelho encontrado" : "aparelhos encontrados"}.`;
   document.getElementById("perguntar-outro").href = linkWhatsapp(busca ? `Oi! Vocês têm ${busca}?` : "Oi! Quero saber de outro celular.");
 }
 
@@ -60,4 +65,5 @@ document.getElementById("ver-todos").addEventListener("click", () => {
   campoBusca.focus();
 });
 
+filtrar();
 atualizarPerguntas();

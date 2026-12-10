@@ -45,7 +45,7 @@ img { max-width: 100%; height: auto; }
 /* as três etapas do leva e traz são curtas: menos altura */
 .etapa { min-height: 40svh; }
 .numero { color: var(--azul); }
-p { text-wrap: pretty; }
+p, dd, summary { text-wrap: pretty; }
 /* no desktop o aparelho já mostra a mensagem; aqui ela fica só para leitor de tela, e o botão continua no teclado */
 .envio { display: grid; gap: 0.8rem; justify-items: start; }
 .fim { min-height: 70svh; }
@@ -164,7 +164,8 @@ footer { padding: 3rem var(--margem) 2rem; font-size: 0.85rem; color: var(--cinz
   .faixa { display: none; }
   /* menu preso numa linha só, com rolagem lateral; o esmaecido à direita mostra que tem mais */
   .topo { padding-block: 0.6rem 0.2rem; }
-  .topo nav { width: 100%; flex-wrap: nowrap; overflow-x: auto; gap: 1.25rem; scrollbar-width: none; mask-image: linear-gradient(to right, #000 80%, transparent); }
+  /* a nav avança 1rem para cada lado: o esmaecido da esquerda cai fora do primeiro item quando o menu está no início */
+  .topo nav { width: calc(100% + 2rem); margin-inline: -1rem; padding-inline: 1rem; flex-wrap: nowrap; overflow-x: auto; gap: 1.25rem; scrollbar-width: none; mask-image: linear-gradient(to right, transparent, #000 1rem, #000 80%, transparent); }
   .topo nav a { flex: none; }
   .momento { min-height: 0; padding: 3.5rem 0; scroll-margin-top: 6rem; }
   .momento.inicio { min-height: 0; padding: 1.5rem 0 1rem; }
@@ -184,8 +185,8 @@ footer { padding: 3rem var(--margem) 2rem; font-size: 0.85rem; color: var(--cinz
   figure.so-no-celular { display: grid; gap: 0.4rem; width: 100%; }
   figure.so-no-celular img { display: block; width: 100%; max-height: 26rem; object-fit: cover; border-radius: 1.25rem; }
   figcaption { font-size: 0.8rem; color: var(--cinza); }
-  /* a abertura do celular mostra produto, na mesma moldura do envio */
-  .abertura-foto img { max-height: 15rem; border: 0.45rem solid transparent; background: var(--moldura) border-box; }
+  /* a abertura do celular mostra produto; sem moldura de celular, que numa foto deitada parecia tablet */
+  figure.abertura-foto img { max-height: 15rem; }
   /* atalho ao alcance do polegar: some na abertura e no conserto, que já têm botão verde */
   .barra-zap { display: block; position: fixed; left: 1rem; right: 1rem; bottom: 1rem; z-index: 10; box-shadow: 0 0.5rem 1.5rem rgb(29 35 43 / 0.25); transform: translateY(calc(100% + 1.5rem)); visibility: hidden; transition: transform 0.3s, visibility 0s 0.3s, background-color 0.2s, border-color 0.2s; }
   .barra-zap.visivel { transform: none; visibility: visible; transition: transform 0.3s, background-color 0.2s, border-color 0.2s; }

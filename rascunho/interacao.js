@@ -48,7 +48,7 @@ marcas.forEach((cartao) => {
     aoApontar(link, () => escolher(mensagem, `${modelo}\nNovo`, foto));
     return link;
   });
-  const outro = linkZap("Outro modelo", mensagemMarca(marca), `Perguntar por outro ${marca} novo no WhatsApp`);
+  const outro = linkZap("Outro modelo", mensagemMarca(marca), `Outro modelo de ${marca} novo: perguntar no WhatsApp`);
   aoApontar(outro, () => escolher(mensagemMarca(marca), `${marca}\nNovo`, foto));
   cartao.append(criarFoto(foto, `Imagem ilustrativa de um ${marca}`), titulo, ...links, outro);
   // só o ponteiro: o foco do teclado já cai num link, que mostra a mensagem do modelo
