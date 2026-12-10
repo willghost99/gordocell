@@ -35,12 +35,17 @@ opcoesCondicao.forEach((opcao) => {
 const campoBusca = document.getElementById("busca-modelo");
 const simplificar = (texto) => texto.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
 
+// cada palavra digitada precisa estar no nome sem espaços: "iphone13", "galaxy s 22" e "moto edge" acham o aparelho
+function combina(item, busca) {
+  const nome = simplificar(`${item.dataset.marca}${item.dataset.nome}`).replace(/\s/g, "");
+  return simplificar(busca).split(/\s+/).every((palavra) => nome.includes(palavra));
+}
+
 function filtrar() {
   const condicao = opcoesCondicao.find((opcao) => opcao.checked).value;
   const busca = campoBusca.value.trim();
   itens.forEach((item) => {
-    const texto = simplificar(`${item.dataset.marca} ${item.dataset.nome}`);
-    item.hidden = !((!condicao || item.dataset.condicao === condicao) && texto.includes(simplificar(busca)));
+    item.hidden = !((!condicao || item.dataset.condicao === condicao) && combina(item, busca));
   });
   document.getElementById("sem-resultado").hidden = itens.some((item) => !item.hidden);
   document.getElementById("perguntar-outro").href = linkWhatsapp(busca ? `Oi! Vocês têm ${busca}?` : "Oi! Quero saber de outro celular.");
