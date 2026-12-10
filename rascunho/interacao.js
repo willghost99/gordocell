@@ -28,7 +28,8 @@ formulario.addEventListener("submit", (evento) => evento.preventDefault());
 atualizarPedido();
 
 /* loja: novos por marca; o aparelho mostra o que foi apontado (seminovos ficam em seminovos.html) */
-function escolher(mensagem, ficha) {
+function escolher(mensagem, ficha, foto) {
+  document.getElementById("ficha-foto").src = foto;
   document.getElementById("mensagem-loja").textContent = mensagem;
   document.getElementById("enviar-loja").href = linkWhatsapp(mensagem);
   document.getElementById("ficha-escolhida").textContent = ficha;
@@ -44,16 +45,17 @@ marcas.forEach((cartao) => {
   const links = modelos.split("|").map((modelo) => {
     const mensagem = `Oi! Quero um ${modelo} novo. Qual o valor?`;
     const link = linkZap(modelo, mensagem, `Pedir valor do ${modelo} novo no WhatsApp`);
-    aoApontar(link, () => escolher(mensagem, `${modelo}\nNovo`));
+    aoApontar(link, () => escolher(mensagem, `${modelo}\nNovo`, foto));
     return link;
   });
   const outro = linkZap("Outro modelo", mensagemMarca(marca), `Perguntar por outro ${marca} novo no WhatsApp`);
-  aoApontar(outro, () => escolher(mensagemMarca(marca), `${marca}\nNovo`));
+  aoApontar(outro, () => escolher(mensagemMarca(marca), `${marca}\nNovo`, foto));
   cartao.append(criarFoto(foto, `Imagem ilustrativa de um ${marca}`), titulo, ...links, outro);
   // só o ponteiro: o foco do teclado já cai num link, que mostra a mensagem do modelo
-  cartao.addEventListener("pointerenter", () => escolher(mensagemMarca(marca), `${marca}\nNovo`));
+  cartao.addEventListener("pointerenter", () => escolher(mensagemMarca(marca), `${marca}\nNovo`, foto));
 });
-escolher(mensagemMarca(marcas[0].dataset.marca), `${marcas[0].dataset.marca}\nNovo`);
+const { marca: primeiraMarca, foto: primeiraFoto } = marcas[0].dataset;
+escolher(mensagemMarca(primeiraMarca), `${primeiraMarca}\nNovo`, primeiraFoto);
 
 atualizarPerguntas();
 
@@ -85,7 +87,7 @@ const observadorBarra = new IntersectionObserver((entradas) => {
 ["inicio", "conserto"].forEach((id) => observadorBarra.observe(document.getElementById(id)));
 
 /* o aparelho acompanha a rolagem; no celular ele não fica preso, então não troca */
-const aparelhoFixo = matchMedia("(min-width: 48.01rem)");
+const aparelhoFixo = matchMedia("(min-width: 64.01rem)");
 const cenas = document.querySelectorAll(".cena");
 
 function mostrarCena(nome) {

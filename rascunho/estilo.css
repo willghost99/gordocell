@@ -107,7 +107,9 @@ p { text-wrap: pretty; }
   .loja .chamada-seminovos h3 { font-size: 1.25rem; }
   .chamada-seminovos .botao { grid-column: 1 / -1; justify-self: stretch; }
 }
-.ficha { flex: 1; display: grid; place-content: center; text-align: center; white-space: pre-line; font: 800 1.5rem/1.2 "Bricolage Grotesque", sans-serif; color: var(--tinta); background: #fff; border-radius: 1rem; }
+/* ficha do aparelho: foto da marca em cima, modelo embaixo (o quadro só com texto ficava vazio) */
+.ficha { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 0.6rem; padding: 0.5rem 0.5rem 0.9rem; text-align: center; white-space: pre-line; font: 800 1.2rem/1.2 "Bricolage Grotesque", sans-serif; color: var(--tinta); background: #fff; border-radius: 1rem; }
+.ficha img { border-radius: 0.7rem; }
 #sem-resultado { align-items: center; }
 .filtros { display: grid; gap: 1rem; width: min(100%, 36rem); }
 .vitrine { list-style: none; width: min(100%, 36rem); border-top: 2px solid var(--tinta); }
@@ -155,7 +157,8 @@ footer { padding: 3rem var(--margem) 2rem; font-size: 0.85rem; color: var(--cinz
 
 .texto-legal { max-width: 40rem; margin: 0 auto; padding: 3rem 1.25rem; display: grid; gap: 1rem; }
 
-@media (max-width: 48rem) {
+/* até 64rem (celular e tablet em pé) uma coluna: em duas, a loja ficava espremida e o aparelho não reage ao toque */
+@media (max-width: 64rem) {
   .jornada { display: flex; flex-direction: column; }
   .historia { display: contents; }
   .faixa { display: none; }
