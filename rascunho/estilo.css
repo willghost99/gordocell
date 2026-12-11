@@ -1,8 +1,6 @@
 :root {
   --gelo: #f5f6f2; --tinta: #1d232b; --cinza: #545c66; --azul: #3157e0; --menta: #dcede3; --coral: #ee7048; --zap: #25c562;
   --margem: clamp(1.25rem, 7vw, 7rem); --progresso: 0;
-  /* conteúdo num bloco de até 62rem, centralizado: em tela larga o vazio fica nas bordas, não entre o texto e o aparelho */
-  --borda: max(var(--margem), calc((100% - 62rem) / 2));
   --moldura: linear-gradient(145deg, #9aa3ab, #1d232b 28%, #0b0f13 72%, #747e87); --tela: #eef1ee;
 }
 ::selection { background: rgb(49 87 224 / 0.2); }
@@ -26,7 +24,7 @@ a { color: inherit; }
 img { max-width: 100%; height: auto; }
 :focus-visible { outline: 3px solid var(--azul); outline-offset: 3px; }
 
-.topo { position: sticky; top: 0; z-index: 10; background: rgb(245 246 242 / 0.88); backdrop-filter: blur(10px); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.5rem 1.5rem; padding: 1.25rem var(--borda); }
+.topo { position: sticky; top: 0; z-index: 10; background: rgb(245 246 242 / 0.88); backdrop-filter: blur(10px); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.5rem 1.5rem; padding: 1.25rem var(--margem); }
 .topo a { text-decoration: none; }
 .topo nav { display: flex; flex-wrap: wrap; gap: 0.25rem 1.5rem; }
 .topo nav a { padding: 0.4rem 0; }
@@ -35,7 +33,8 @@ img { max-width: 100%; height: auto; }
 .marca b { display: grid; place-items: center; width: 2rem; height: 2rem; margin-right: 0.5rem; border-radius: 50%; background: var(--azul); color: #fff; font-size: 1.1rem; }
 .marca i { font-style: normal; color: var(--coral); }
 
-.jornada { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 20rem); column-gap: 3rem; padding: 0 var(--borda); }
+/* texto encostado à esquerda e o aparelho logo depois dele, não na outra ponta da tela: assim os dois se leem juntos */
+.jornada { display: grid; grid-template-columns: minmax(0, 40rem) 20rem; justify-content: start; column-gap: clamp(3rem, 6vw, 6rem); padding: 0 var(--margem); }
 .historia { position: relative; padding-left: 2.5rem; }
 .faixa, .faixa::after { position: absolute; left: 0; bottom: 0; width: 3px; }
 .faixa { top: 7rem; background: rgb(29 35 43 / 0.1); }
@@ -182,11 +181,11 @@ details p { color: var(--cinza); padding-bottom: 1.1rem; }
 .etiquetas:empty::before { content: "Marque no formulário o que aconteceu"; color: var(--cinza); }
 @keyframes etiqueta { from { opacity: 0; transform: translateY(0.4rem); } }
 
-footer { padding: 3rem var(--borda) 2rem; font-size: 0.85rem; color: var(--cinza); }
+footer { padding: 3rem var(--margem) 2rem; font-size: 0.85rem; color: var(--cinza); }
 .barra-zap { display: none; }
 
 /* páginas de uma coluna, sem o aparelho desenhado */
-.pagina { padding: 0 var(--borda); }
+.pagina { padding: 0 var(--margem); }
 .pagina .momento { min-height: 0; padding-bottom: 1rem; }
 /* "recondicionados." é uma palavra longa: com o mínimo do h1 padrão estourava a tela de 360 px */
 .pagina h1 { font-size: clamp(2rem, 5.6vw, 5rem); hyphens: auto; }

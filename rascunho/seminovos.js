@@ -12,7 +12,7 @@ function escolherAparelho(item) {
 }
 
 itens.forEach((item) => {
-  const { nome, condicao, foto } = item.dataset;
+  const { nome, condicao, foto, bateria } = item.dataset;
   const aparelho = `${nome} (${condicao})`;
   const mensagem = `Oi! Quero saber sobre o ${aparelho}.`;
   const condicaoTexto = `${condicao[0].toUpperCase()}${condicao.slice(1)}`;
@@ -24,7 +24,9 @@ itens.forEach((item) => {
   const titulo = document.createElement("strong");
   titulo.textContent = nome;
   const detalhe = document.createElement("span");
-  detalhe.textContent = `${condicaoTexto}. 3 meses de garantia. Consulte valor.`;
+  // bateria (porcentagem, nos iPhones) vem do painel; sem ela, a linha fica como antes
+  const textoBateria = bateria ? ` Bateria ${bateria}%.` : "";
+  detalhe.textContent = `${condicaoTexto}.${textoBateria} 3 meses de garantia. Consulte valor.`;
   item.append(miniatura, titulo, detalhe, linkZap("Perguntar", mensagem, `Perguntar sobre ${nome} no WhatsApp`));
   aoApontar(item, () => escolherAparelho(item));
 });

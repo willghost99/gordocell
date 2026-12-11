@@ -33,7 +33,7 @@ Abertura (comprar ou consertar), conserto, busca, orçamento, entrega (passos nu
 
 `seminovos.html`: uma coluna, sem o aparelho desenhado. Filtro (Todos, Seminovos, Recondicionados), busca, vitrine com miniatura e "3 meses de garantia" em cada item, e perguntas rápidas com rótulo visível do aparelho apontado. O termo do site é "seminovo", nunca "usado". A página de seminovos não tem a barra verde fixa: cada aparelho já tem o próprio "Perguntar".
 
-Conteúdo num bloco de até 62rem, centralizado (`--borda`); no desktop o aparelho tem 20rem e fica a 3rem do texto, para não parecer separado. No conserto, o aparelho mostra como etiquetas escuras o modelo e os problemas marcados. Seminovos: lista no celular; a partir de 48rem, grade de cartões brancos com foto 4:3, como os cartões de novos.
+No desktop o texto encosta à esquerda (`--margem`), numa coluna de até 40rem, e o aparelho de 20rem vem logo depois, a 3–6rem; a sobra fica à direita, não entre os dois. No conserto, o aparelho mostra como etiquetas escuras o modelo e os problemas marcados. Seminovos: lista no celular; a partir de 48rem, grade de cartões brancos com foto 4:3, como os cartões de novos.
 
 Abertura: três provas com visto azul desenhado em CSS sob o subtítulo (leva e traz, 3 meses de garantia, resposta em 10 a 15 min). No desktop, a primeira cena do aparelho é uma conversa curta de exemplo, não foto. Links dos cartões de novos em tinta, com o sublinhado verde de "abre no WhatsApp". Hover só com mouse (`@media (hover: hover)`).
 
