@@ -1,6 +1,8 @@
 :root {
   --gelo: #f5f6f2; --tinta: #1d232b; --cinza: #545c66; --azul: #3157e0; --menta: #dcede3; --coral: #ee7048; --zap: #25c562;
   --margem: clamp(1.25rem, 7vw, 7rem); --progresso: 0;
+  /* conteúdo num bloco de até 62rem, centralizado: em tela larga o vazio fica nas bordas, não entre o texto e o aparelho */
+  --borda: max(var(--margem), calc((100% - 62rem) / 2));
   --moldura: linear-gradient(145deg, #9aa3ab, #1d232b 28%, #0b0f13 72%, #747e87); --tela: #eef1ee;
 }
 ::selection { background: rgb(49 87 224 / 0.2); }
@@ -24,7 +26,7 @@ a { color: inherit; }
 img { max-width: 100%; height: auto; }
 :focus-visible { outline: 3px solid var(--azul); outline-offset: 3px; }
 
-.topo { position: sticky; top: 0; z-index: 10; background: rgb(245 246 242 / 0.88); backdrop-filter: blur(10px); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.5rem 1.5rem; padding: 1.25rem var(--margem); }
+.topo { position: sticky; top: 0; z-index: 10; background: rgb(245 246 242 / 0.88); backdrop-filter: blur(10px); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.5rem 1.5rem; padding: 1.25rem var(--borda); }
 .topo a { text-decoration: none; }
 .topo nav { display: flex; flex-wrap: wrap; gap: 0.25rem 1.5rem; }
 .topo nav a { padding: 0.4rem 0; }
@@ -33,7 +35,7 @@ img { max-width: 100%; height: auto; }
 .marca b { display: grid; place-items: center; width: 2rem; height: 2rem; margin-right: 0.5rem; border-radius: 50%; background: var(--azul); color: #fff; font-size: 1.1rem; }
 .marca i { font-style: normal; color: var(--coral); }
 
-.jornada { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); column-gap: 2.5rem; padding: 0 var(--margem); }
+.jornada { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 20rem); column-gap: 3rem; padding: 0 var(--borda); }
 .historia { position: relative; padding-left: 2.5rem; }
 .faixa, .faixa::after { position: absolute; left: 0; bottom: 0; width: 3px; }
 .faixa { top: 7rem; background: rgb(29 35 43 / 0.1); }
@@ -56,14 +58,25 @@ p, dd, summary { text-wrap: pretty; }
 .caminhos { display: flex; flex-wrap: wrap; gap: 0.8rem; margin-top: 0.75rem; }
 .botao { display: inline-block; text-align: center; text-decoration: none; font: inherit; font-weight: 600; cursor: pointer; background: var(--tinta); color: #fff; border: 2px solid var(--tinta); border-radius: 2rem; padding: 0.85rem 1.5rem; transition: background-color 0.2s, border-color 0.2s, color 0.2s; }
 .botao.vazado { background: transparent; color: var(--tinta); }
-.botao.zap { background: var(--zap); border-color: var(--zap); color: #06210f; }.botao:hover { background: #343d49; border-color: #343d49; }
-.botao.vazado:hover { background: var(--tinta); border-color: var(--tinta); color: #fff; }
-.botao.zap:hover { background: #1fae55; border-color: #1fae55; }
-.opcao:hover span { border-color: var(--tinta); }
+.botao.zap { background: var(--zap); border-color: var(--zap); color: #06210f; }
+/* hover só com mouse: no toque ele grudava depois do toque e parecia escolha feita */
+@media (hover: hover) {
+  .botao:hover { background: #343d49; border-color: #343d49; }
+  .botao.vazado:hover { background: var(--tinta); border-color: var(--tinta); color: #fff; }
+  .botao.zap:hover { background: #1fae55; border-color: #1fae55; }
+  .opcao:hover span { border-color: var(--tinta); }
+  .marcas li:hover { box-shadow: 0 0 0 2px var(--azul), 0 1px 3px rgb(29 35 43 / 0.1); }
+  .vitrine li:hover { background: rgb(49 87 224 / 0.06); }
+}
+/* provas do serviço logo abaixo do subtítulo da abertura */
+.provas { list-style: none; display: flex; flex-wrap: wrap; gap: 0.4rem 1.25rem; font-weight: 600; }
+/* visto desenhado com bordas, no azul da marca */
+.provas li { display: flex; align-items: center; gap: 0.5rem; }
+.provas li::before { content: ""; width: 0.35rem; height: 0.7rem; margin: 0 0.15rem 0.2rem; border: solid var(--azul); border-width: 0 0.15rem 0.15rem 0; transform: rotate(45deg); }
 
 #formulario-conserto { display: grid; gap: 1.1rem; width: min(100%, 34rem); }
 .campo { display: grid; gap: 0.35rem; font-weight: 600; }
-.campo select, .campo input { font: inherit; min-width: 0; color: var(--tinta); background: #fff; border: 1px solid rgb(29 35 43 / 0.18); border-radius: 0.7rem; padding: 0.7rem 0.9rem; }
+.campo select, .campo input { font: inherit; font-weight: 400; min-width: 0; color: var(--tinta); background: #fff; border: 1px solid rgb(29 35 43 / 0.18); border-radius: 0.7rem; padding: 0.7rem 0.9rem; }
 .opcoes { border: 0; display: flex; flex-wrap: wrap; gap: 0.55rem; }
 .opcoes legend { font-weight: 600; margin-bottom: 0.55rem; }
 .opcao { position: relative; cursor: pointer; }
@@ -80,21 +93,23 @@ p, dd, summary { text-wrap: pretty; }
 .perguntas-rapidas .botao { padding: 0.6rem 1.1rem; font-size: 0.95rem; border-color: var(--zap); }
 /* sinal único de "abre no WhatsApp": sublinhado verde em todo link que leva ao app */
 .link-zap { text-decoration: underline 2px var(--zap); }
-.marcas { list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; width: min(100%, 44rem); }
+.marcas { list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; width: min(100%, 40rem); }
 .marcas li { display: grid; align-content: start; gap: 0.15rem; padding: 0.75rem 1rem 1rem; background: #fff; border-radius: 1.25rem; box-shadow: 0 1px 3px rgb(29 35 43 / 0.1); }
 .marcas img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 0.9rem; margin-bottom: 0.5rem; }
 .marcas strong { font: 600 1.3rem "Bricolage Grotesque", sans-serif; margin-bottom: 0.2rem; }
-.marcas a { font-weight: 600; color: var(--azul); padding: 0.6rem 0; }
+/* em tinta: o sublinhado verde já diz "abre no WhatsApp"; azul e verde juntos em 12 links pesava */
+.marcas a { font-weight: 600; color: var(--tinta); padding: 0.6rem 0; }
 .marcas a:last-child { color: var(--cinza); }
-.marcas li:hover, .marcas li:focus-within { box-shadow: 0 0 0 2px var(--azul), 0 1px 3px rgb(29 35 43 / 0.1); }
-.vitrine li:hover, .vitrine li:focus-within { background: rgb(49 87 224 / 0.06); }
+.marcas li:focus-within { box-shadow: 0 0 0 2px var(--azul), 0 1px 3px rgb(29 35 43 / 0.1); }
+.vitrine li:focus-within { background: rgb(49 87 224 / 0.06); }
+#sem-resultado p { max-width: 36rem; }
 /* hierarquia: o iPhone, o mais procurado, ocupa a linha inteira com foto ao lado */
 .marcas li:first-child { grid-column: 1 / -1; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); column-gap: 1.25rem; }
 .marcas li:first-child img { grid-row: 1 / span 6; aspect-ratio: 1; align-self: start; margin: 0; object-position: 50% 60%; }
 .marcas li:first-child > :not(img) { grid-column: 2; }
 .marcas li:first-child strong { font-size: 1.6rem; }
 /* chamada para seminovos.html, no mesmo cartão branco dos novos */
-.chamada-seminovos { display: grid; grid-template-columns: 9rem minmax(0, 1fr); gap: 0.5rem 1.25rem; align-items: center; width: min(100%, 44rem); margin-top: 1.5rem; padding: 1rem; background: #fff; border-radius: 1.25rem; box-shadow: 0 1px 3px rgb(29 35 43 / 0.1); }
+.chamada-seminovos { display: grid; grid-template-columns: 9rem minmax(0, 1fr); gap: 0.5rem 1.25rem; align-items: center; width: min(100%, 40rem); margin-top: 1.5rem; padding: 1rem; background: #fff; border-radius: 1.25rem; box-shadow: 0 1px 3px rgb(29 35 43 / 0.1); }
 .chamada-seminovos img { grid-row: 1 / span 3; width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 0.9rem; }
 .loja .chamada-seminovos h3 { margin-top: 0; font-size: 1.5rem; line-height: 1.1; }
 .chamada-seminovos p { color: var(--cinza); }
@@ -117,7 +132,20 @@ p, dd, summary { text-wrap: pretty; }
 .vitrine .miniatura { grid-row: 1 / span 2; width: 4.5rem; height: 4.5rem; object-fit: cover; border-radius: 0.8rem; background: #fff; display: grid; place-items: center; text-align: center; font-size: 0.7rem; line-height: 1.2; color: var(--cinza); }
 .vitrine strong { font: 600 1.4rem "Bricolage Grotesque", sans-serif; }
 .vitrine span:not(.miniatura) { grid-column: 2; font-size: 0.95rem; color: var(--cinza); }
-.vitrine a { grid-column: 3; grid-row: 1 / span 2; font-weight: 600; color: var(--azul); padding: 0.6rem 0; }
+.vitrine a { grid-column: 3; grid-row: 1 / span 2; font-weight: 600; color: var(--tinta); padding: 0.6rem 0; }
+/* tablet e computador: a lista vira grade de cartões, no mesmo cartão branco dos novos (a lista era pensada para o celular) */
+@media (min-width: 48rem) {
+  .pagina .filtros { grid-template-columns: auto minmax(14rem, 26rem); justify-content: space-between; align-items: end; width: 100%; }
+  .pagina .vitrine { display: grid; grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr)); gap: 1.25rem; width: 100%; border-top: 0; }
+  .pagina .vitrine li { grid-template-columns: minmax(0, 1fr); align-content: start; gap: 0.2rem; padding: 0.75rem 1rem 1rem; border: 0; background: #fff; border-radius: 1.25rem; box-shadow: 0 1px 3px rgb(29 35 43 / 0.1); }
+  .pagina .vitrine li > * { grid-column: 1; grid-row: auto; }
+  .pagina .vitrine .miniatura { width: 100%; height: auto; aspect-ratio: 4 / 3; margin-bottom: 0.5rem; font-size: 0.9rem; background: var(--tela); }
+  .pagina .vitrine a { justify-self: start; }
+  .pagina .vitrine li:focus-within { background: #fff; box-shadow: 0 0 0 2px var(--azul), 0 1px 3px rgb(29 35 43 / 0.1); }
+}
+@media (min-width: 48rem) and (hover: hover) {
+  .pagina .vitrine li:hover { background: #fff; box-shadow: 0 0 0 2px var(--azul), 0 1px 3px rgb(29 35 43 / 0.1); }
+}
 
 .confirmar { display: grid; gap: 0.25rem; width: min(100%, 34rem); }
 .confirmar dt { font: 600 1.35rem "Bricolage Grotesque", sans-serif; margin-top: 1rem; }
@@ -128,7 +156,7 @@ summary { cursor: pointer; font-weight: 600; font-size: 1.15rem; padding: 1.1rem
 details p { color: var(--cinza); padding-bottom: 1.1rem; }
 
 /* 8rem a menos que a tela: o rodapé cabe embaixo sem empurrar o aparelho para trás do menu */
-.palco { position: sticky; top: 4.5rem; height: calc(100svh - 12.5rem); align-self: start; display: grid; place-items: center; perspective: 1400px; }
+.palco { position: sticky; top: 4.5rem; height: calc(100svh - 12.5rem); align-self: start; display: grid; place-items: center start; perspective: 1400px; }
 .aparelho {
   width: min(20rem, 100%, calc((100svh - 14rem) / 2.1)); padding: 0.65rem; border-radius: 3rem;
   background: var(--moldura);
@@ -142,18 +170,26 @@ details p { color: var(--cinza); padding-bottom: 1.1rem; }
 .cena { position: absolute; inset: 0; display: flex; flex-direction: column; gap: 0.7rem; padding: 1rem; background: var(--tela); opacity: 0; visibility: hidden; transform: translateY(1.5rem); transition: opacity 0.45s, transform 0.45s, visibility 0s 0.45s; }
 .cena.ativa { opacity: 1; visibility: visible; transform: none; transition: opacity 0.45s, transform 0.45s; }
 .cena img { width: 100%; flex: 1; min-height: 0; object-fit: cover; border-radius: 1rem; }
-.cena.cheia { padding: 0.6rem; }
 .balao { align-self: flex-start; max-width: 90%; padding: 0.7rem 0.9rem; border-radius: 1rem 1rem 1rem 0.2rem; background: #fff; color: var(--tinta); white-space: pre-line; overflow-wrap: anywhere; font-size: 0.95rem; box-shadow: 0 1px 2px rgb(0 0 0 / 0.12); }
 .balao.meu { align-self: flex-end; background: #d9fdd3; border-radius: 1rem 1rem 0.2rem 1rem; }
 .aviso { margin-top: auto; font-size: 0.75rem; color: var(--cinza); text-align: center; }
 .cena .botao { margin-top: auto; }
+/* com aviso no rodapé, a conversa desce para o meio da tela em vez de deixar um vazio embaixo */
+.cena:has(.aviso) > :first-child { margin-top: auto; }
+/* o que foi marcado no formulário aparece como etiquetas acima da mensagem */
+.etiquetas { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0.35rem; font-size: 0.8rem; }
+.etiquetas span { padding: 0.25rem 0.65rem; border-radius: 1rem; background: var(--tinta); color: #fff; animation: etiqueta 0.3s ease-out; }
+.etiquetas:empty::before { content: "Marque no formulário o que aconteceu"; color: var(--cinza); }
+@keyframes etiqueta { from { opacity: 0; transform: translateY(0.4rem); } }
 
-footer { padding: 3rem var(--margem) 2rem; font-size: 0.85rem; color: var(--cinza); }
+footer { padding: 3rem var(--borda) 2rem; font-size: 0.85rem; color: var(--cinza); }
 .barra-zap { display: none; }
 
 /* páginas de uma coluna, sem o aparelho desenhado */
-.pagina { padding: 0 var(--margem); }
+.pagina { padding: 0 var(--borda); }
 .pagina .momento { min-height: 0; padding-bottom: 1rem; }
+/* "recondicionados." é uma palavra longa: com o mínimo do h1 padrão estourava a tela de 360 px */
+.pagina h1 { font-size: clamp(2rem, 5.6vw, 5rem); hyphens: auto; }
 
 .texto-legal { max-width: 40rem; margin: 0 auto; padding: 3rem 1.25rem; display: grid; gap: 1rem; }
 
@@ -174,7 +210,7 @@ footer { padding: 3rem var(--margem) 2rem; font-size: 0.85rem; color: var(--cinz
   /* no celular o aparelho grande empurrava o formulário; ele volta compacto em volta do envio do conserto */
   .palco { display: none; }
   .envio {
-    width: min(18rem, 100%); justify-self: center; align-self: center; justify-items: stretch; margin-top: 0.5rem; padding: 1rem 0.9rem 0.9rem;
+    width: min(18rem, 100%); align-self: flex-start; justify-items: stretch; margin-top: 0.5rem; padding: 1rem 0.9rem 0.9rem;
     border: 0.55rem solid transparent; border-radius: 2.5rem;
     background: linear-gradient(var(--tela), var(--tela)) padding-box, var(--moldura) border-box;
     box-shadow: -1rem 1.5rem 2.5rem rgb(29 55 70 / 0.22);
@@ -185,22 +221,22 @@ footer { padding: 3rem var(--margem) 2rem; font-size: 0.85rem; color: var(--cinz
   figure.so-no-celular { display: grid; gap: 0.4rem; width: 100%; }
   figure.so-no-celular img { display: block; width: 100%; max-height: 26rem; object-fit: cover; border-radius: 1.25rem; }
   figcaption { font-size: 0.8rem; color: var(--cinza); }
-  /* a abertura do celular mostra produto; sem moldura de celular, que numa foto deitada parecia tablet */
-  figure.abertura-foto img { max-height: 15rem; }
-  /* atalho ao alcance do polegar: some na abertura e no conserto, que já têm botão verde */
-  .barra-zap { display: block; position: fixed; left: 1rem; right: 1rem; bottom: 1rem; z-index: 10; box-shadow: 0 0.5rem 1.5rem rgb(29 35 43 / 0.25); transform: translateY(calc(100% + 1.5rem)); visibility: hidden; transition: transform 0.3s, visibility 0s 0.3s, background-color 0.2s, border-color 0.2s; }
+  /* atalho ao alcance do polegar: some na abertura, no conserto e no contato, que já têm botão verde */
+  .barra-zap { display: block; position: fixed; left: 1rem; right: 1rem; bottom: 1rem; max-width: 24rem; margin-inline: auto; z-index: 10; box-shadow: 0 0.5rem 1.5rem rgb(29 35 43 / 0.25); transform: translateY(calc(100% + 1.5rem)); visibility: hidden; transition: transform 0.3s, visibility 0s 0.3s, background-color 0.2s, border-color 0.2s; }
   .barra-zap.visivel { transform: none; visibility: visible; transition: transform 0.3s, background-color 0.2s, border-color 0.2s; }
   footer { padding-bottom: 6rem; }
 }
 
 @media (max-width: 30rem) {
+  /* cartões em coluna, foto em cima: lado a lado, os nomes longos quebravam ("iPhone 18 Pro / Max") */
   .marcas { grid-template-columns: minmax(0, 1fr); }
-  .marcas li { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); column-gap: 1rem; }
-  .marcas li img { grid-row: 1 / span 6; aspect-ratio: 1; align-self: start; margin: 0; }
-  .marcas li > :not(img) { grid-column: 2; }
+  .marcas li:first-child { grid-template-columns: minmax(0, 1fr); }
+  .marcas li:first-child img { grid-row: auto; aspect-ratio: 16 / 9; margin-bottom: 0.5rem; }
+  .marcas li:first-child > :not(img) { grid-column: auto; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .cena, .barra-zap { transform: none; transition: none !important; }
+  .etiquetas span { animation: none; }
 }

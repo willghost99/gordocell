@@ -26,6 +26,6 @@ function criarFoto(src, alt, classe) {
 
 /* perguntas rápidas: genéricas, ou sobre o aparelho apontado na vitrine */
 function atualizarPerguntas(aparelho) {
-  const inicio = aparelho ? `Oi! Sobre o ${aparelho}: ` : "Oi! Antes de fechar, quero saber: ";
+  const inicio = aparelho ? `Oi! Sobre o ${aparelho}: ` : "Oi! Vi um seminovo no site e quero saber: ";
   document.querySelectorAll("[data-pergunta]").forEach((link) => (link.href = linkWhatsapp(`${inicio}${link.dataset.pergunta}`)));
 }

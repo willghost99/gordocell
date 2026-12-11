@@ -31,7 +31,11 @@ Um fundo só, do topo ao rodapé, sem blocos de cor. Menu preso no topo, marcand
 ## Ordem da página
 Abertura (comprar ou consertar), conserto, busca, orçamento, entrega (passos numerados no título), loja (novos por marca com o iPhone em destaque e um cartão "Procurando seminovo ou recondicionado?" que leva a `seminovos.html`), garantia (com perguntas que abrem o WhatsApp), dúvidas, contato (seg. a sáb., 9h às 18h, resposta em 10 a 15 min). Privacidade em página separada.
 
-`seminovos.html`: uma coluna, sem o aparelho desenhado. Filtro (Todos, Seminovos, Recondicionados), busca, vitrine com miniatura e "3 meses de garantia" em cada item, e perguntas rápidas com rótulo visível do aparelho apontado. O termo do site é "seminovo", nunca "usado".
+`seminovos.html`: uma coluna, sem o aparelho desenhado. Filtro (Todos, Seminovos, Recondicionados), busca, vitrine com miniatura e "3 meses de garantia" em cada item, e perguntas rápidas com rótulo visível do aparelho apontado. O termo do site é "seminovo", nunca "usado". A página de seminovos não tem a barra verde fixa: cada aparelho já tem o próprio "Perguntar".
+
+Conteúdo num bloco de até 62rem, centralizado (`--borda`); no desktop o aparelho tem 20rem e fica a 3rem do texto, para não parecer separado. No conserto, o aparelho mostra como etiquetas escuras o modelo e os problemas marcados. Seminovos: lista no celular; a partir de 48rem, grade de cartões brancos com foto 4:3, como os cartões de novos.
+
+Abertura: três provas com visto azul desenhado em CSS sob o subtítulo (leva e traz, 3 meses de garantia, resposta em 10 a 15 min). No desktop, a primeira cena do aparelho é uma conversa curta de exemplo, não foto. Links dos cartões de novos em tinta, com o sublinhado verde de "abre no WhatsApp". Hover só com mouse (`@media (hover: hover)`).
 
 ## Tokens além das cores
 `--moldura` (degradê metálico do aparelho) e `--tela` (`#EEF1EE`, fundo da tela do aparelho). Seleção de texto, cursor e sublinhado seguem o azul.

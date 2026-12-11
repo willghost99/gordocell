@@ -29,6 +29,11 @@
       <section class="momento inicio" id="inicio" data-cena="vitrine">
         <h1>Seu próximo celular, <em>sem surpresa.</em></h1>
         <p>Novos, seminovos e recondicionados. E se o seu atual precisar de cuidado, a gente busca, conserta e leva de volta, em toda a cidade de São Paulo.</p>
+        <ul class="provas">
+          <li>Leva e traz em toda a cidade</li>
+          <li>3 meses de garantia</li>
+          <li>Resposta em 10 a 15 min</li>
+        </ul>
         <div class="caminhos">
           <a class="botao" href="#celulares">Explorar celulares</a>
           <a class="botao vazado" href="#conserto">Meu celular precisa de conserto</a>
@@ -69,8 +74,9 @@
             <input type="text" name="bairro" maxlength="60" autocomplete="off">
           </label>
         </form>
+        <p>Na retirada, você recebe um comprovante com o estado do aparelho. O prazo do reparo vem junto com o orçamento.</p>
         <p>A busca e o orçamento são cobrados, com valor informado na conversa. O orçamento é descontado se você aprovar o reparo.</p>
-        <p class="alerta">Não envie senha, código de desbloqueio ou IMEI.</p>
+        <p class="alerta">Para a sua segurança, não mande senha, código de desbloqueio nem IMEI pela conversa.</p>
         <div class="envio">
           <p class="balao meu" data-mensagem></p>
           <p class="so-leitor" id="aviso-mensagem" aria-live="polite"></p>
@@ -121,8 +127,8 @@
         <p>Seminovos, recondicionados e consertos têm 3 meses de garantia. O estado de cada aparelho a loja informa pelo WhatsApp antes de você fechar.</p>
         <dl class="confirmar">
           <dt>Condição</dt><dd>Estado do aparelho, acessórios incluídos e funcionamento.</dd>
-          <dt>Garantia</dt><dd>As condições da garantia são apresentadas antes de você concluir.</dd>
-          <dt>Assistência</dt><dd>Orçamento cobrado conforme o aparelho e descontado se o reparo for feito. O conserto só começa depois da sua aprovação.</dd>
+          <dt>Garantia</dt><dd>Cobre defeito de funcionamento. Não cobre queda nem contato com líquido.</dd>
+          <dt>Assistência</dt><dd>Comprovante na retirada e prazo informado junto com o orçamento. O conserto só começa depois da sua aprovação.</dd>
         </dl>
         <p class="dica">Pergunte antes de fechar:</p>
         <div class="caminhos perguntas-rapidas">
@@ -158,10 +164,11 @@
         <div class="tela">
           <p class="conversa-nome">gordocell.</p>
           <div class="cenas">
-            <div class="cena cheia ativa" data-nome="vitrine"><img src="fotos/novo-galaxy.jpg" alt="Galaxy de frente e de costas sobre uma mesa"><p class="aviso">Imagem ilustrativa</p></div>
+            <div class="cena ativa" data-nome="vitrine"><p class="balao meu">Minha tela trincou. Vocês buscam hoje?</p><p class="balao">Buscamos de 1 a 2 horas depois do horário combinado. O conserto tem 3 meses de garantia.</p><p class="aviso">Exemplo de conversa</p></div>
             <div class="cena" data-nome="pedido">
+              <p class="etiquetas" id="etiquetas"></p>
               <p class="balao meu" data-mensagem></p>
-              <p class="aviso">Prévia da mensagem. Envie pelo botão ao lado.</p>
+              <p class="aviso">Prévia da mensagem. Envie pelo botão verde abaixo do formulário.</p>
             </div>
             <div class="cena" data-nome="busca"><p class="balao">Qual horário fica bom para buscar?</p><p class="balao meu">Depois das 14h.</p><p class="aviso">Exemplo de conversa</p></div>
             <div class="cena" data-nome="reparo"><img src="fotos/bancada-reparo.jpg" alt="" loading="lazy" width="800" height="1422"><p class="balao">Segue o orçamento. Podemos fazer?</p><p class="aviso">Imagem ilustrativa e exemplo de conversa</p></div>

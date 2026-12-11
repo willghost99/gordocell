@@ -15,13 +15,38 @@ function montarPedido() {
   return linhas.join("\n");
 }
 
+// etiquetas no aparelho: só recria as que mudaram, para a animação marcar a escolha nova e não todas
+const etiquetas = document.getElementById("etiquetas");
+function atualizarEtiquetas() {
+  const aparelho = formulario.elements.aparelho;
+  const problemas = [...formulario.querySelectorAll('[name="problema"]:checked')].map((caixa) => caixa.nextElementSibling.textContent);
+  const escolhas = [aparelho.value && aparelho.selectedOptions[0].text, ...problemas].filter(Boolean);
+  const atuais = [...etiquetas.children].map((etiqueta) => etiqueta.textContent);
+  if (escolhas.join("|") === atuais.join("|")) return;
+  etiquetas.replaceChildren(
+    ...escolhas.map((texto, i) => {
+      const etiqueta = atuais[i] === texto ? etiquetas.children[i] : document.createElement("span");
+      etiqueta.textContent = texto;
+      return etiqueta;
+    })
+  );
+}
+
 function atualizarPedido() {
+  atualizarEtiquetas();
   const mensagem = montarPedido();
   document.querySelectorAll("[data-mensagem]").forEach((balao) => (balao.textContent = mensagem));
   document.querySelectorAll("[data-enviar]").forEach((link) => (link.href = linkWhatsapp(mensagem)));
 }
 
 formulario.addEventListener("input", atualizarPedido);
+// com "Outro problema" marcado o detalhe é o que explica o defeito: o rótulo pede por ele
+const rotuloDetalhe = formulario.elements.detalhe.labels[0].firstChild;
+const textoDetalhe = rotuloDetalhe.textContent;
+formulario.addEventListener("change", () => {
+  const outro = formulario.querySelector('[value="outro problema"]').checked;
+  rotuloDetalhe.textContent = outro ? "Qual é o problema? Conte em poucas palavras\n" : textoDetalhe;
+});
 // o leitor de tela ouve a mensagem quando uma escolha termina, não a cada tecla
 formulario.addEventListener("change", () => (avisoLeitor.textContent = `Mensagem atualizada: ${montarPedido()}`));
 formulario.addEventListener("submit", (evento) => evento.preventDefault());
@@ -77,14 +102,14 @@ const observadorMenu = new IntersectionObserver(
 );
 document.querySelectorAll(".momento[id]").forEach((secao) => observadorMenu.observe(secao));
 
-/* barra de WhatsApp do celular: aparece depois da abertura e some enquanto o conserto está na tela */
+/* barra de WhatsApp do celular: some na abertura, no conserto e no contato, que já têm botão verde */
 const barraZap = document.querySelector(".barra-zap");
 const secoesNaTela = new Set();
 const observadorBarra = new IntersectionObserver((entradas) => {
   entradas.forEach(({ target, isIntersecting }) => (isIntersecting ? secoesNaTela.add(target.id) : secoesNaTela.delete(target.id)));
   barraZap.classList.toggle("visivel", secoesNaTela.size === 0);
 });
-["inicio", "conserto"].forEach((id) => observadorBarra.observe(document.getElementById(id)));
+["inicio", "conserto", "contato"].forEach((id) => observadorBarra.observe(document.getElementById(id)));
 
 /* o aparelho acompanha a rolagem; no celular ele não fica preso, então não troca */
 const aparelhoFixo = matchMedia("(min-width: 64.01rem)");
