@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#f5f6f2">
+  <title>Painel de seminovos | GordoCell</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=DM+Sans:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="painel.webmanifest">
+  <link rel="stylesheet" href="estilo.css">
+  <link rel="stylesheet" href="painel.css">
+</head>
+<body>
+  <header class="topo">
+    <span class="marca"><b>G</b>gordocell<i>.</i></span>
+    <button type="button" class="botao vazado pequeno" id="sair" hidden>Sair</button>
+  </header>
+
+  <main class="painel">
+    <p id="aviso" class="recado" role="status"></p>
+    <section id="entrar" hidden>
+      <h1>Painel de seminovos</h1>
+      <p>Cole a chave do GitHub uma vez neste aparelho. Ela fica guardada só aqui.</p>
+      <form id="form-entrar" class="formulario">
+        <label class="campo">Chave do GitHub
+          <input type="password" id="chave" autocomplete="off" required>
+        </label>
+        <button class="botao" type="submit">Entrar</button>
+      </form>
+    </section>
+
+    <section id="lista" hidden>
+      <h1>Seminovos à venda</h1>
+      <button type="button" class="botao" id="novo">Cadastrar aparelho</button>
+      <ul id="aparelhos" class="aparelhos"></ul>
+      <p><a href="seminovos.html" target="_blank" rel="noopener">Ver a página no site</a></p>
+    </section>
+
+    <section id="cadastro" hidden>
+      <h1 id="titulo-cadastro">Cadastrar aparelho</h1>
+      <form id="form-aparelho" class="formulario">
+        <label class="campo">Marca
+          <input id="marca" list="marcas" autocomplete="off" required>
+        </label>
+        <datalist id="marcas">
+          <option value="Apple"></option>
+          <option value="Samsung"></option>
+          <option value="Motorola"></option>
+          <option value="Xiaomi"></option>
+        </datalist>
+        <label class="campo">Modelo
+          <input id="nome" autocomplete="off" placeholder="iPhone 13" required>
+        </label>
+        <fieldset class="opcoes">
+          <legend>Condição</legend>
+          <label class="opcao"><input type="radio" name="condicao" value="seminovo" required><span>Seminovo</span></label>
+          <label class="opcao"><input type="radio" name="condicao" value="recondicionado"><span>Recondicionado</span></label>
+        </fieldset>
+        <label class="campo">Bateria em % (opcional)
+          <input type="number" id="bateria" min="1" max="100" inputmode="numeric">
+        </label>
+        <label class="campo">Descrição (opcional)
+          <textarea id="descricao" rows="3" placeholder="128 GB, verde, sem marcas de uso."></textarea>
+        </label>
+        <fieldset class="fotos-campo">
+          <legend>Fotos (de 1 a 3)</legend>
+          <ul id="fotos" class="fotos-escolhidas"></ul>
+          <label class="botao vazado" id="escolher-fotos">Adicionar foto
+            <input type="file" id="arquivo-fotos" accept="image/*" multiple class="so-leitor">
+          </label>
+        </fieldset>
+        <div class="acoes">
+          <button class="botao" type="submit" id="salvar">Salvar e publicar</button>
+          <button class="botao vazado" type="button" id="cancelar">Cancelar</button>
+        </div>
+      </form>
+    </section>
+
+  </main>
+
+  <script src="painel.js"></script>
+</body>
+</html>

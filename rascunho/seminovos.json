@@ -1,0 +1,6 @@
+[
+  { "id": "galaxy-s22", "marca": "Samsung", "nome": "Galaxy S22", "condicao": "recondicionado", "fotos": ["fotos/galaxy.jpg"], "ilustrativa": true },
+  { "id": "iphone-12", "marca": "Apple", "nome": "iPhone 12", "condicao": "recondicionado", "fotos": [] },
+  { "id": "iphone-13", "marca": "Apple", "nome": "iPhone 13", "condicao": "seminovo", "fotos": ["fotos/iphone-verde.jpg"], "ilustrativa": true },
+  { "id": "motorola-edge", "marca": "Motorola", "nome": "Motorola Edge", "condicao": "seminovo", "fotos": [] }
+]

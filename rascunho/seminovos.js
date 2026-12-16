@@ -1,5 +1,5 @@
-/* vitrine de seminovos e recondicionados (ajudantes em comum.js) */
-const itens = [...document.querySelectorAll(".vitrine li")];
+/* vitrine de seminovos e recondicionados (ajudantes em comum.js); os aparelhos vêm de seminovos.json, gravado pelo painel */
+let itens = [];
 const perguntasSobre = document.getElementById("perguntas-sobre");
 const textoPerguntas = perguntasSobre.textContent;
 let escolhido = null;
@@ -11,25 +11,41 @@ function escolherAparelho(item) {
   atualizarPerguntas(item && `${item.dataset.nome} (${item.dataset.condicao})`);
 }
 
-itens.forEach((item) => {
-  const { nome, condicao, foto, bateria } = item.dataset;
-  const aparelho = `${nome} (${condicao})`;
-  const mensagem = `Oi! Quero saber sobre o ${aparelho}.`;
-  const condicaoTexto = `${condicao[0].toUpperCase()}${condicao.slice(1)}`;
-  const miniatura = foto ? criarFoto(foto, `Imagem ilustrativa de um ${nome}`, "miniatura") : document.createElement("span");
-  if (!foto) {
-    miniatura.className = "miniatura";
-    miniatura.textContent = "Foto em breve";
+// de 0 a 3 fotos: nenhuma vira "Foto em breve"; mais de uma vira uma faixa que desliza para o lado
+function criarFotos({ nome, fotos, ilustrativa }) {
+  const alt = (indice) => (ilustrativa ? `Imagem ilustrativa de um ${nome}` : `Foto ${indice + 1} do ${nome} à venda`);
+  if (fotos.length === 1) return criarFoto(fotos[0], alt(0), "miniatura");
+  const caixa = document.createElement(fotos.length ? "div" : "span");
+  caixa.className = "miniatura";
+  if (!fotos.length) {
+    caixa.textContent = "Foto em breve";
+    return caixa;
   }
+  caixa.classList.add("galeria");
+  Object.assign(caixa, { tabIndex: 0, role: "group" });
+  caixa.setAttribute("aria-label", `${fotos.length} fotos do ${nome}, deslize para ver`);
+  caixa.append(...fotos.map((foto, indice) => criarFoto(foto, alt(indice), "")));
+  return caixa;
+}
+
+function criarItem(aparelho) {
+  const { marca, nome, condicao, fotos = [], bateria, descricao, ilustrativa } = aparelho;
+  const item = document.createElement("li");
+  Object.assign(item.dataset, { marca, nome, condicao });
+  if (ilustrativa) item.dataset.ilustrativa = "";
+  const mensagem = `Oi! Quero saber sobre o ${nome} (${condicao}).`;
   const titulo = document.createElement("strong");
   titulo.textContent = nome;
   const detalhe = document.createElement("span");
-  // bateria (porcentagem, nos iPhones) vem do painel; sem ela, a linha fica como antes
+  // descrição e bateria (porcentagem, nos iPhones) vêm do painel; sem elas, a linha fica como antes
+  const textoDescricao = descricao ? ` ${descricao.trim().replace(/([^.!?])$/, "$1.")}` : "";
   const textoBateria = bateria ? ` Bateria ${bateria}%.` : "";
-  detalhe.textContent = `${condicaoTexto}.${textoBateria} 3 meses de garantia. Consulte valor.`;
-  item.append(miniatura, titulo, detalhe, linkZap("Perguntar", mensagem, `Perguntar sobre ${nome} no WhatsApp`));
+  const textoFotos = fotos.length > 1 ? ` ${fotos.length} fotos.` : "";
+  detalhe.textContent = `${condicao[0].toUpperCase()}${condicao.slice(1)}.${textoDescricao}${textoBateria} 3 meses de garantia. Consulte valor.${textoFotos}`;
+  item.append(criarFotos({ nome, fotos, ilustrativa }), titulo, detalhe, linkZap("Perguntar", mensagem, `Perguntar sobre ${nome} no WhatsApp`));
   aoApontar(item, () => escolherAparelho(item));
-});
+  return item;
+}
 
 const opcoesCondicao = [...document.querySelectorAll('input[name="condicao"]')];
 opcoesCondicao.forEach((opcao) => (opcao.dataset.rotulo = opcao.nextElementSibling.textContent));
@@ -59,7 +75,8 @@ function filtrar() {
   });
   const visiveis = itens.filter((item) => !item.hidden).length;
   document.getElementById("sem-resultado").hidden = visiveis > 0;
-  document.getElementById("aviso-fotos").hidden = visiveis === 0;
+  // foto real do painel não leva o aviso de imagem ilustrativa
+  document.getElementById("aviso-fotos").hidden = !itens.some((item) => !item.hidden && "ilustrativa" in item.dataset);
   document.getElementById("resultado-busca").textContent =
     visiveis === 0 ? "Nenhum aparelho encontrado." : `${visiveis} ${visiveis === 1 ? "aparelho encontrado" : "aparelhos encontrados"}.`;
   // perguntas nunca falam de um aparelho fora da lista, e somem quando a lista fica vazia
@@ -80,5 +97,13 @@ document.getElementById("ver-todos").addEventListener("click", () => {
   campoBusca.focus();
 });
 
-filtrar();
-escolherAparelho(null);
+// no-cache: o GitHub Pages guarda o arquivo por uns 10 minutos, e um aparelho recém-cadastrado precisa aparecer logo
+fetch("seminovos.json", { cache: "no-cache" })
+  .then((resposta) => (resposta.ok ? resposta.json() : []))
+  .catch(() => []) // sem a lista, a página mostra o caminho do WhatsApp em vez de ficar quebrada
+  .then((aparelhos) => {
+    itens = aparelhos.map(criarItem);
+    document.querySelector(".vitrine").append(...itens);
+    filtrar();
+    escolherAparelho(null);
+  });

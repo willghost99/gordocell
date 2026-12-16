@@ -129,6 +129,9 @@ p, dd, summary { text-wrap: pretty; }
 .vitrine { list-style: none; width: min(100%, 36rem); border-top: 2px solid var(--tinta); }
 .vitrine li { display: grid; grid-template-columns: 4.5rem minmax(0, 1fr) auto; gap: 0 1rem; align-items: center; padding: 1rem 0; border-bottom: 1px solid rgb(29 35 43 / 0.15); }
 .vitrine .miniatura { grid-row: 1 / span 2; width: 4.5rem; height: 4.5rem; object-fit: cover; border-radius: 0.8rem; background: #fff; display: grid; place-items: center; text-align: center; font-size: 0.7rem; line-height: 1.2; color: var(--cinza); }
+/* 2 ou 3 fotos do painel: faixa que desliza para o lado, uma foto por vez */
+.vitrine .galeria { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: thin; }
+.vitrine .galeria img { flex: 0 0 100%; width: 100%; height: 100%; object-fit: cover; scroll-snap-align: start; }
 .vitrine strong { font: 600 1.4rem "Bricolage Grotesque", sans-serif; }
 .vitrine span:not(.miniatura) { grid-column: 2; font-size: 0.95rem; color: var(--cinza); }
 .vitrine a { grid-column: 3; grid-row: 1 / span 2; font-weight: 600; color: var(--tinta); padding: 0.6rem 0; }

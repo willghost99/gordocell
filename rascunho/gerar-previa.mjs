@@ -5,6 +5,9 @@ import { strict as assert } from "node:assert";
 
 const ler = (nome) => readFileSync(new URL(nome, import.meta.url), "utf8");
 const foto = (nome) => `data:image/jpeg;base64,${readFileSync(new URL(nome, import.meta.url)).toString("base64")}`;
+const FOTOS = /fotos\/[\w/-]+\.jpg/g; // inclui fotos/seminovos/, onde o painel grava
+// a prévia abre sem servidor e não lê outro arquivo: a lista de seminovos vai dentro dela, já com as fotos
+const seminovos = `data:application/json;base64,${Buffer.from(ler("seminovos.json").replace(FOTOS, foto)).toString("base64")}`;
 
 // a prévia viaja sozinha, então a Privacidade entra no rodapé em vez de ser outra página
 const privacidade = ler("privacidade.html")
@@ -21,7 +24,8 @@ function montar(pagina, scripts, saida) {
     .replace('href="favicon.svg"', () => `href="data:image/svg+xml;base64,${readFileSync(new URL("favicon.svg", import.meta.url)).toString("base64")}"`)
     .replaceAll('href="index.html', 'href="previa-gordocell.html')
     .replaceAll('href="seminovos.html', 'href="previa-seminovos.html')
-    .replace(/fotos\/[\w-]+\.jpg/g, foto);
+    .replace('fetch("seminovos.json"', () => `fetch("${seminovos}"`)
+    .replace(FOTOS, foto);
 
   assert(!/(href|src)="(?!https:|data:|#|previa-)/.test(html), `${saida}: sobrou referência a arquivo local`);
   writeFileSync(new URL(saida, import.meta.url), html);
