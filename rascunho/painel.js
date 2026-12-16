@@ -262,15 +262,15 @@ $("form-aparelho").addEventListener("submit", async (evento) => {
     return;
   }
   const nome = $("nome").value.trim();
-  const id = editando?.id ?? `${simplificar(nome)}-${Date.now().toString(36)}`;
   const carimbo = Date.now().toString(36); // nome novo a cada envio: o navegador não mostra a foto antiga guardada
+  const id = editando?.id ?? `${simplificar(nome)}-${carimbo}`;
   $("salvar").disabled = true;
   avisar("Preparando as fotos…");
   try {
     const caminhos = [];
     const novas = [];
     for (const [indice, foto] of fotos.entries()) {
-      const caminho = foto.caminho ?? `${PASTA_FOTOS}${id}-${carimbo}-${indice + 1}.jpg`;
+      const caminho = foto.caminho ?? `${PASTA_FOTOS}${id}${editando ? `-${carimbo}` : ""}-${indice + 1}.jpg`;
       if (!foto.caminho) novas.push({ caminho, base64: await paraBase64(await reduzir(foto.arquivo)) });
       caminhos.push(caminho);
     }
