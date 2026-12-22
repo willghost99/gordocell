@@ -25,7 +25,11 @@
   <main class="pagina">
     <section class="momento loja" id="seminovos">
       <h1>Seminovos e recondicionados.</h1>
-      <p>Todos com 3 meses de garantia. Seminovo é um aparelho de segunda mão; recondicionado passa por avaliação e preparação antes de voltar à venda. Valor, condição e disponibilidade a loja confirma pelo WhatsApp antes de fechar.</p>
+      <p>Todos com 3 meses de garantia. Valor e disponibilidade pelo WhatsApp.</p>
+      <details class="diferenca">
+        <summary>Seminovo ou recondicionado?</summary>
+        <p>Seminovo é um aparelho de segunda mão; recondicionado passa por avaliação e preparação antes de voltar à venda. Valor, condição e disponibilidade a loja confirma pelo WhatsApp antes de fechar.</p>
+      </details>
       <div class="filtros">
         <fieldset class="opcoes">
           <legend class="so-leitor">Condição</legend>
@@ -38,10 +42,11 @@
         </label>
       </div>
       <!-- preenchida por seminovos.js a partir de seminovos.json, que o painel grava -->
-      <ul class="vitrine"></ul>
+      <ul class="vitrine"><li class="carregando">Carregando aparelhos…</li></ul>
       <p class="so-leitor" id="resultado-busca" role="status"></p>
       <div id="sem-resultado" class="caminhos" hidden>
-        <p>Nenhum seminovo ou recondicionado com esse nome. Pode haver outro aparelho na loja, e os novos estão na <a href="index.html#celulares">página inicial</a>.</p>
+        <p id="nome-sem-resultado">Nenhum seminovo ou recondicionado com esse nome. Pode haver outro aparelho na loja, e os novos estão na <a href="index.html#celulares">página inicial</a>.</p>
+        <p id="estoque-vazio" hidden>No momento não há aparelhos na vitrine. Pergunte no WhatsApp o que chegou, e os novos estão na <a href="index.html#celulares">página inicial</a>.</p>
         <a class="botao zap" id="perguntar-outro" target="_blank" rel="noopener" href="https://wa.me/5511988468333">Perguntar no WhatsApp</a>
         <button type="button" class="botao vazado" id="ver-todos">Ver todos</button>
       </div>
@@ -54,6 +59,17 @@
       </div>
     </section>
   </main>
+
+  <!-- fotos ampliadas de um aparelho: abre ao tocar na foto do cartão (seminovos.js) -->
+  <dialog class="ampliada" id="fotos-ampliadas" aria-labelledby="nome-ampliado">
+    <div class="ampliada-topo">
+      <h2 id="nome-ampliado"></h2>
+      <button type="button" class="botao vazado" id="fechar-fotos">Fechar</button>
+    </div>
+    <div class="fotos-faixa" tabindex="0"></div>
+    <div class="pontos-fotos"></div>
+    <p id="texto-ampliado"></p>
+  </dialog>
 
   <footer>
     <p>GordoCell, São Paulo. Assistência independente, sem vínculo com os fabricantes. Teste com WhatsApp provisório.</p>

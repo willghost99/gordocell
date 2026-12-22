@@ -2,14 +2,17 @@
 const formulario = document.getElementById("formulario-conserto");
 const avisoLeitor = document.getElementById("aviso-mensagem");
 
-function montarPedido() {
+// curta: no aparelho grande as etiquetas já mostram os problemas marcados, e o balão não repete a lista
+function montarPedido(curta = false) {
   const dados = new FormData(formulario);
   const detalhe = dados.get("detalhe").trim().replace(/[.!?\s]+$/, "");
-  // com detalhe escrito, "outro problema" na lista só repete a informação
-  const problemas = dados.getAll("problema").filter((problema) => !(detalhe && problema === "outro problema"));
+  // com detalhe escrito, "outro problema" na lista só repete a informação; sem ele, a loja sabe que a explicação vem na conversa
+  const problemas = dados.getAll("problema")
+    .filter((problema) => !(detalhe && problema === "outro problema"))
+    .map((problema) => (problema === "outro problema" ? "outro problema (explico na conversa)" : problema));
   const bairro = dados.get("bairro").trim();
   const linhas = [`Oi! Quero consertar meu ${dados.get("aparelho") || "celular"} com o leva e traz.`];
-  if (problemas.length) linhas.push(`Precisa de atenção: ${problemas.join(", ")}.`);
+  if (problemas.length && !curta) linhas.push(`Precisa de atenção: ${problemas.join(", ")}.`);
   if (detalhe) linhas.push(`Detalhe: ${detalhe}.`);
   if (bairro) linhas.push(`Estou no bairro ${bairro}.`);
   return linhas.join("\n");
@@ -35,7 +38,7 @@ function atualizarEtiquetas() {
 function atualizarPedido() {
   atualizarEtiquetas();
   const mensagem = montarPedido();
-  document.querySelectorAll("[data-mensagem]").forEach((balao) => (balao.textContent = mensagem));
+  document.querySelectorAll("[data-mensagem]").forEach((balao) => (balao.textContent = balao.dataset.mensagem === "curta" ? montarPedido(true) : mensagem));
   document.querySelectorAll("[data-enviar]").forEach((link) => (link.href = linkWhatsapp(mensagem)));
 }
 
@@ -53,8 +56,10 @@ formulario.addEventListener("submit", (evento) => evento.preventDefault());
 atualizarPedido();
 
 /* loja: novos por marca; o aparelho mostra o que foi apontado (seminovos ficam em seminovos.html) */
+// sem foto (antes de apontar um modelo) não há ficha: a foto repetiria a do cartão ao lado
 function escolher(mensagem, ficha, foto) {
-  document.getElementById("ficha-foto").src = foto;
+  document.getElementById("ficha").hidden = !foto;
+  if (foto) document.getElementById("ficha-foto").src = foto;
   document.getElementById("mensagem-loja").textContent = mensagem;
   document.getElementById("enviar-loja").href = linkWhatsapp(mensagem);
   document.getElementById("ficha-escolhida").textContent = ficha;
@@ -79,8 +84,7 @@ marcas.forEach((cartao) => {
   // só o ponteiro: o foco do teclado já cai num link, que mostra a mensagem do modelo
   cartao.addEventListener("pointerenter", () => escolher(mensagemMarca(marca), `${marca}\nNovo`, foto));
 });
-const { marca: primeiraMarca, foto: primeiraFoto } = marcas[0].dataset;
-escolher(mensagemMarca(primeiraMarca), `${primeiraMarca}\nNovo`, primeiraFoto);
+escolher("Oi! Quero um celular novo. Quais modelos vocês têm?", "", "");
 
 atualizarPerguntas();
 

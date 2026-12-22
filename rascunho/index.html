@@ -32,7 +32,7 @@
         <ul class="provas">
           <li>Leva e traz em toda a cidade</li>
           <li>3 meses de garantia</li>
-          <li>Resposta em 10 a 15 min</li>
+          <li>Resposta em 10 a 15 min (seg. a sáb., 9h às 18h)</li>
         </ul>
         <div class="caminhos">
           <a class="botao" href="#celulares">Explorar celulares</a>
@@ -74,24 +74,25 @@
             <input type="text" name="bairro" maxlength="60" autocomplete="off">
           </label>
         </form>
-        <p>Na retirada, você recebe um comprovante com o estado do aparelho. O prazo do reparo vem junto com o orçamento.</p>
-        <p>A busca e o orçamento são cobrados, com valor informado na conversa. O orçamento é descontado se você aprovar o reparo.</p>
-        <p class="alerta">Para a sua segurança, não mande senha, código de desbloqueio nem IMEI pela conversa.</p>
+        <!-- o envio vem logo depois do formulário: com os avisos antes, o botão ficava abaixo da dobra no tablet e no computador -->
         <div class="envio">
           <p class="balao meu" data-mensagem></p>
           <p class="so-leitor" id="aviso-mensagem" aria-live="polite"></p>
           <a class="botao zap" data-enviar target="_blank" rel="noopener" href="https://wa.me/5511988468333">Enviar no WhatsApp</a>
         </div>
+        <p>A busca e o orçamento são cobrados, com valor informado na conversa. O orçamento é descontado se você aprovar o reparo.</p>
+        <p>Na retirada, você recebe um comprovante com o estado do aparelho. O prazo do reparo vem junto com o orçamento.</p>
+        <p class="alerta">Para a sua segurança, não mande senha, código de desbloqueio nem IMEI pela conversa.</p>
       </section>
 
       <section class="momento etapa" data-cena="busca">
         <h2><span class="numero">1.</span> A gente busca</h2>
-        <p>Você escolhe o horário, e a gente busca o aparelho de 1 a 2 horas depois do combinado, conforme a região da cidade de São Paulo. O valor da busca a gente informa na conversa.</p>
+        <p>Você escolhe o horário, e a gente busca o aparelho de 1 a 2 horas depois do combinado, conforme a região da cidade de São Paulo.</p>
       </section>
 
       <section class="momento etapa" data-cena="reparo">
         <h2><span class="numero">2.</span> Você aprova antes do reparo</h2>
-        <p>A loja avalia o aparelho e envia o orçamento. O orçamento é cobrado, com valor conforme o aparelho (a gente informa no WhatsApp), e é descontado se você aprovar o reparo. O conserto só começa depois do seu sim.</p>
+        <p>A loja avalia o aparelho e envia o orçamento, com o prazo do reparo. O conserto só começa depois do seu sim.</p>
         <figure class="so-no-celular">
           <img src="fotos/bancada-reparo.jpg" alt="Mãos de um técnico segurando a placa de um celular aberto" loading="lazy" width="800" height="1422">
           <figcaption>Imagem ilustrativa</figcaption>
@@ -167,14 +168,14 @@
             <div class="cena ativa" data-nome="vitrine"><p class="balao meu">Minha tela trincou. Vocês buscam hoje?</p><p class="balao">Buscamos de 1 a 2 horas depois do horário combinado. O conserto tem 3 meses de garantia.</p><p class="aviso">Exemplo de conversa</p></div>
             <div class="cena" data-nome="pedido">
               <p class="etiquetas" id="etiquetas"></p>
-              <p class="balao meu" data-mensagem></p>
-              <p class="aviso">Prévia da mensagem. Envie pelo botão verde abaixo do formulário.</p>
+              <p class="balao meu" data-mensagem="curta"></p>
+              <p class="aviso">Prévia da mensagem; o que foi marcado vai junto. Envie pelo botão verde abaixo do formulário.</p>
             </div>
             <div class="cena" data-nome="busca"><p class="balao">Qual horário fica bom para buscar?</p><p class="balao meu">Depois das 14h.</p><p class="aviso">Exemplo de conversa</p></div>
             <div class="cena" data-nome="reparo"><img src="fotos/bancada-reparo.jpg" alt="" loading="lazy" width="800" height="1422"><p class="balao">Segue o orçamento. Podemos fazer?</p><p class="aviso">Imagem ilustrativa e exemplo de conversa</p></div>
             <div class="cena" data-nome="entrega"><p class="balao">Seu aparelho está pronto. Levamos no mesmo endereço?</p><p class="balao meu">Pode sim.</p><p class="aviso">Exemplo de conversa</p></div>
             <div class="cena" data-nome="loja">
-              <div class="ficha"><img id="ficha-foto" src="fotos/novo-iphone.jpg" alt="" width="400" height="300"><p id="ficha-escolhida"></p></div>
+              <div class="ficha" id="ficha" hidden><img id="ficha-foto" src="fotos/novo-iphone.jpg" alt="" width="400" height="300"><p id="ficha-escolhida"></p></div>
               <p class="balao meu" id="mensagem-loja"></p>
               <a class="botao zap" id="enviar-loja" tabindex="-1" target="_blank" rel="noopener" href="https://wa.me/5511988468333">Enviar no WhatsApp</a>
             </div>

@@ -3,28 +3,44 @@
 .painel section { display: grid; gap: 1.25rem; align-content: start; }
 .painel h1 { font-size: clamp(2.25rem, 9vw, 3rem); }
 .botao.pequeno { padding: 0.45rem 1rem; font-size: 0.95rem; }
+.botao:disabled { opacity: 0.55; cursor: progress; }
+#tentar { justify-self: start; }
 
 .formulario { display: grid; gap: 1.25rem; }
 .formulario fieldset { border: 0; display: flex; flex-wrap: wrap; gap: 0.5rem; }
 .formulario legend { font-weight: 600; margin-bottom: 0.35rem; }
 .campo textarea { font: inherit; font-weight: 400; color: var(--tinta); background: #fff; border: 1px solid rgb(29 35 43 / 0.18); border-radius: 0.7rem; padding: 0.7rem 0.9rem; resize: vertical; }
+/* dica logo abaixo do campo a que se refere, não no espaço entre campos */
+.dica-campo { margin-top: -0.85rem; font-size: 0.9rem; color: var(--cinza); }
+.previa .dica-campo { margin: 0 0 0.5rem; }
 .acoes { display: grid; gap: 0.75rem; }
+.mostrar-chave { display: flex; align-items: center; gap: 0.5rem; margin-top: -0.6rem; font-size: 0.95rem; cursor: pointer; }
+.mostrar-chave input { width: 1.1rem; height: 1.1rem; }
+
+.ajuda { border-top: 1px solid rgb(29 35 43 / 0.2); }
+.ajuda ol { display: grid; gap: 0.5rem; padding: 0 0 1.1rem 1.25rem; color: var(--cinza); }
 
 .fotos-campo { flex-direction: column; }
 .fotos-escolhidas { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem; }
-.fotos-escolhidas li { display: grid; gap: 0.35rem; }
-.fotos-escolhidas img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 0.7rem; background: var(--tela); }
-.fotos-escolhidas button { font: inherit; font-size: 0.9rem; background: none; border: 0; color: var(--tinta); text-decoration: underline; cursor: pointer; padding: 0.4rem 0; }
+.fotos-escolhidas li { display: grid; align-content: start; justify-items: start; gap: 0.2rem; }
+.fotos-escolhidas img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 0.7rem; background: var(--tela); margin-bottom: 0.15rem; }
+.fotos-escolhidas button { font: inherit; font-size: 0.9rem; text-align: left; background: none; border: 0; color: var(--tinta); text-decoration: underline; cursor: pointer; padding: 0.35rem 0; }
+.fotos-escolhidas .capa { font-size: 0.8rem; font-weight: 600; padding: 0.15rem 0.6rem; margin: 0.2rem 0; border-radius: 1rem; background: var(--tinta); color: #fff; }
 #escolher-fotos { justify-self: start; }
 #escolher-fotos:focus-within { outline: 3px solid var(--azul); outline-offset: 3px; }
 
 .aparelhos { list-style: none; border-top: 2px solid var(--tinta); }
-.aparelhos li { display: grid; grid-template-columns: 4rem minmax(0, 1fr); gap: 0.25rem 1rem; align-items: center; padding: 1rem 0; border-bottom: 1px solid rgb(29 35 43 / 0.15); }
-.aparelhos img, .aparelhos .sem-foto { grid-row: 1 / span 2; width: 4rem; height: 4rem; object-fit: cover; border-radius: 0.7rem; background: #fff; }
+.aparelhos li { display: grid; grid-template-columns: 4rem minmax(0, 1fr); gap: 0.2rem 1rem; align-items: center; padding: 1rem 0; border-bottom: 1px solid rgb(29 35 43 / 0.15); }
+.aparelhos img, .aparelhos .sem-foto { grid-row: 1 / span 3; align-self: start; width: 4rem; height: 4rem; object-fit: cover; border-radius: 0.7rem; background: #fff; }
+.aparelhos .sem-foto { display: grid; place-items: center; font-size: 0.75rem; color: var(--cinza); }
 .aparelhos strong { font: 600 1.25rem "Bricolage Grotesque", sans-serif; }
-.aparelhos .acoes-item { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.aparelhos .resumo { font-size: 0.9rem; color: var(--cinza); }
+.aparelhos .acoes-item { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.3rem; }
 .aparelhos .acoes-item button { padding: 0.4rem 0.9rem; font-size: 0.9rem; }
 .botao.perigo { background: var(--coral); border-color: var(--coral); color: var(--tinta); }
+
+/* sair longe da marca e dos botões de uso, no fim da página: o toque acidental fica difícil */
+.sair { margin-top: 1rem; }
 
 .recado:empty { display: none; }
 .recado { padding: 0.85rem 1rem; border-radius: 0.7rem; background: var(--menta); }

@@ -16,11 +16,12 @@
 <body>
   <header class="topo">
     <span class="marca"><b>G</b>gordocell<i>.</i></span>
-    <button type="button" class="botao vazado pequeno" id="sair" hidden>Sair</button>
   </header>
 
   <main class="painel">
     <p id="aviso" class="recado" role="status"></p>
+    <button type="button" class="botao" id="tentar" hidden>Tentar de novo</button>
+
     <section id="entrar" hidden>
       <h1>Painel de seminovos</h1>
       <p>Cole a chave do GitHub uma vez neste aparelho. Ela fica guardada só aqui.</p>
@@ -28,8 +29,19 @@
         <label class="campo">Chave do GitHub
           <input type="password" id="chave" autocomplete="off" required>
         </label>
+        <label class="mostrar-chave"><input type="checkbox" id="mostrar-chave"> Mostrar a chave</label>
         <button class="botao" type="submit">Entrar</button>
       </form>
+      <details class="ajuda">
+        <summary>Como criar a chave</summary>
+        <ol>
+          <li>Entre no GitHub e abra a <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">página de chave nova</a> (Settings, Developer settings, Fine-grained tokens).</li>
+          <li>Nome: Painel GordoCell. Validade: 1 ano, por exemplo.</li>
+          <li>Em Repository access, escolha Only select repositories e marque gordocell.</li>
+          <li>Em Permissions, Repository permissions, deixe Contents em Read and write.</li>
+          <li>Toque em Generate token e copie a chave: ela aparece uma vez só.</li>
+        </ol>
+      </details>
     </section>
 
     <section id="lista" hidden>
@@ -52,8 +64,9 @@
           <option value="Xiaomi"></option>
         </datalist>
         <label class="campo">Modelo
-          <input id="nome" autocomplete="off" placeholder="iPhone 13" required>
+          <input id="nome" autocomplete="off" placeholder="iPhone 13 128 GB" aria-describedby="dica-nome" required>
         </label>
+        <p class="dica-campo" id="dica-nome">Escreva como vai aparecer no site, com a marca: iPhone 13, não só 13.</p>
         <fieldset class="opcoes">
           <legend>Condição</legend>
           <label class="opcao"><input type="radio" name="condicao" value="seminovo" required><span>Seminovo</span></label>
@@ -66,12 +79,21 @@
           <textarea id="descricao" rows="3" placeholder="128 GB, verde, sem marcas de uso."></textarea>
         </label>
         <fieldset class="fotos-campo">
-          <legend>Fotos (de 1 a 3)</legend>
+          <legend>Fotos (de 1 a 3; a primeira é a capa)</legend>
           <ul id="fotos" class="fotos-escolhidas"></ul>
           <label class="botao vazado" id="escolher-fotos">Adicionar foto
             <input type="file" id="arquivo-fotos" accept="image/*" multiple class="so-leitor">
           </label>
         </fieldset>
+        <div class="previa">
+          <p class="dica-campo">Como vai aparecer no site:</p>
+          <!-- inert: é só a imagem do cartão, nada nele responde ao toque aqui -->
+          <ul class="vitrine" id="previa" inert></ul>
+        </div>
+        <label class="campo" id="campo-chave-nova" hidden>Chave nova do GitHub
+          <input type="password" id="chave-nova" autocomplete="off">
+        </label>
+        <p id="aviso-cadastro" class="recado" role="status"></p>
         <div class="acoes">
           <button class="botao" type="submit" id="salvar">Salvar e publicar</button>
           <button class="botao vazado" type="button" id="cancelar">Cancelar</button>
@@ -79,8 +101,10 @@
       </form>
     </section>
 
+    <p class="sair"><button type="button" class="botao vazado pequeno" id="sair" hidden>Sair deste aparelho</button></p>
   </main>
 
+  <script src="comum.js"></script>
   <script src="painel.js"></script>
 </body>
 </html>

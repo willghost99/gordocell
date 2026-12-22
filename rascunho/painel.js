@@ -1,5 +1,5 @@
 /* painel de cadastro de seminovos: grava seminovos.json e as fotos direto no repositório, pela API do GitHub;
-   o GitHub Pages publica sozinho em 1 a 2 minutos */
+   o GitHub Pages publica sozinho em 1 a 2 minutos (criarCartaoSeminovo, da prévia, vem de comum.js) */
 const REPOSITORIO = "willghost99/gordocell";
 const RAMO = "main";
 const PASTA = "rascunho/";
@@ -17,20 +17,31 @@ let aparelhos = [];
 let editando = null;
 let fotos = []; // { caminho } já publicada, ou { arquivo, url } escolhida agora
 
+// no cadastro o recado fica junto dos botões; no topo da página ele ficava fora da tela de quem tocou em salvar
 function avisar(texto, erro = false) {
-  $("aviso").textContent = texto;
-  $("aviso").classList.toggle("erro", erro);
+  const alvo = $("cadastro").hidden ? $("aviso") : $("aviso-cadastro");
+  $("aviso").textContent = $("aviso-cadastro").textContent = "";
+  alvo.textContent = texto;
+  alvo.classList.toggle("erro", erro);
+  if (texto) alvo.scrollIntoView({ block: "nearest" });
 }
 
 function mostrar(secao) {
   ["entrar", "lista", "cadastro"].forEach((id) => ($(id).hidden = id !== secao));
-  $("sair").hidden = secao === "entrar";
+  $("sair").hidden = secao !== "lista";
+  $("tentar").hidden = true;
 }
 
 function sair() {
   chave = null;
   localStorage.removeItem("chave-github");
   mostrar("entrar");
+}
+
+// enquanto grava, nada mais responde: dois toques não disparam duas gravações, e cancelar não deixa a gravação solta
+function ocupado(sim) {
+  document.querySelectorAll(".painel button, .painel input, .painel textarea").forEach((campo) => (campo.disabled = sim));
+  $("salvar").textContent = sim ? "Publicando…" : "Salvar e publicar";
 }
 
 async function github(caminho, { metodo = "GET", corpo } = {}) {
@@ -45,12 +56,11 @@ async function github(caminho, { metodo = "GET", corpo } = {}) {
 }
 
 function explicar(erro) {
-  if (erro.status === 401) {
-    sair();
-    return "A chave não vale mais. Entre de novo com uma chave nova.";
-  }
+  if (erro.foto) return `Não consegui abrir a foto ${erro.foto}. Tire outra ou escolha uma foto em JPG.`;
+  if (erro.status === 401) return "A chave não vale mais. Entre de novo com uma chave nova.";
   if (erro.status === 403 || erro.status === 404) return "A chave não tem permissão para gravar no repositório.";
-  if (!erro.status) return "Sem conexão com o GitHub. Confira a internet e tente de novo.";
+  // TypeError é o que o fetch lança quando não alcança o servidor
+  if (erro instanceof TypeError) return "Sem conexão com o GitHub. Confira a internet e tente de novo.";
   return `Não deu certo (${erro.message}). Tente de novo.`;
 }
 
@@ -95,12 +105,14 @@ async function gravar(mensagem, mudar, novas = [], apagar = []) {
   }
 }
 
-async function reduzir(arquivo) {
-  const imagem = await createImageBitmap(arquivo);
+// foto que o navegador não abre (HEIC no computador, arquivo corrompido) vira recado próprio, não "sem conexão"
+async function reduzir(arquivo, numero) {
+  const erroFoto = Object.assign(new Error("foto ilegível"), { foto: numero });
+  const imagem = await createImageBitmap(arquivo).catch(() => Promise.reject(erroFoto));
   const escala = Math.min(1, LADO_MAXIMO / Math.max(imagem.width, imagem.height));
   const tela = Object.assign(document.createElement("canvas"), { width: Math.round(imagem.width * escala), height: Math.round(imagem.height * escala) });
   tela.getContext("2d").drawImage(imagem, 0, 0, tela.width, tela.height);
-  return new Promise((pronto) => tela.toBlob(pronto, "image/jpeg", 0.82));
+  return new Promise((pronto, falha) => tela.toBlob((blob) => (blob ? pronto(blob) : falha(erroFoto)), "image/jpeg", 0.82));
 }
 
 function paraBase64(blob) {
@@ -118,9 +130,33 @@ const urlFoto = (caminho) => (caminho.startsWith(PASTA_FOTOS) ? BRUTO + caminho 
 function criarBotao(texto, classe, rotulo, acao) {
   const botao = document.createElement("button");
   Object.assign(botao, { type: "button", className: `botao ${classe}`, textContent: texto });
-  botao.setAttribute("aria-label", rotulo);
-  botao.addEventListener("click", acao);
+  if (rotulo) botao.setAttribute("aria-label", rotulo);
+  if (acao) botao.addEventListener("click", acao);
   return botao;
+}
+
+// ação sem volta pede um segundo toque no mesmo botão, sem janela de confirmação; sem o segundo toque, volta sozinho
+function pedirConfirmacao(botao, texto, rotulo, acao) {
+  const original = { texto: botao.textContent, rotulo: botao.getAttribute("aria-label") };
+  let espera;
+  const voltar = () => {
+    clearTimeout(espera);
+    botao.classList.remove("perigo");
+    botao.textContent = original.texto;
+    if (original.rotulo) botao.setAttribute("aria-label", original.rotulo);
+    else botao.removeAttribute("aria-label");
+  };
+  botao.addEventListener("click", () => {
+    if (!botao.classList.contains("perigo")) {
+      botao.classList.add("perigo");
+      botao.textContent = texto;
+      botao.setAttribute("aria-label", rotulo);
+      espera = setTimeout(voltar, 4000);
+      return;
+    }
+    voltar();
+    acao();
+  });
 }
 
 function itemDaLista(aparelho) {
@@ -128,23 +164,23 @@ function itemDaLista(aparelho) {
   const foto = aparelho.fotos?.[0];
   const imagem = document.createElement(foto ? "img" : "span");
   if (foto) Object.assign(imagem, { src: urlFoto(foto), alt: "", width: 64, height: 64 });
-  else imagem.className = "sem-foto";
+  else Object.assign(imagem, { className: "sem-foto", textContent: "Sem foto" });
   const nome = document.createElement("strong");
   nome.textContent = aparelho.nome;
+  const resumo = document.createElement("span");
+  resumo.className = "resumo";
+  const quantas = aparelho.fotos?.length ?? 0;
+  resumo.textContent = [
+    `${aparelho.condicao[0].toUpperCase()}${aparelho.condicao.slice(1)}`,
+    quantas > 1 ? `${quantas} fotos` : quantas && "1 foto", // sem foto, o quadrado já diz
+    aparelho.bateria && `Bateria ${aparelho.bateria}%`,
+  ].filter(Boolean).join(" · ");
   const acoes = document.createElement("div");
   acoes.className = "acoes-item";
-  // remover pede um segundo toque no mesmo botão, sem janela de confirmação
-  const remover = criarBotao("Remover", "vazado", `Remover ${aparelho.nome}`, () => {
-    if (!remover.classList.contains("perigo")) {
-      remover.classList.add("perigo");
-      remover.textContent = "Confirmar remoção";
-      remover.setAttribute("aria-label", `Confirmar remoção do ${aparelho.nome}`);
-      return;
-    }
-    removerAparelho(aparelho);
-  });
+  const remover = criarBotao("Remover", "vazado", `Remover ${aparelho.nome}`);
+  pedirConfirmacao(remover, "Confirmar remoção", `Confirmar remoção do ${aparelho.nome}`, () => removerAparelho(aparelho));
   acoes.append(criarBotao("Editar", "vazado", `Editar ${aparelho.nome}`, () => abrirCadastro(aparelho)), remover);
-  item.append(imagem, nome, acoes);
+  item.append(imagem, nome, resumo, acoes);
   return item;
 }
 
@@ -154,14 +190,23 @@ function desenharLista() {
   $("aparelhos").replaceChildren(...(aparelhos.length ? aparelhos.map(itemDaLista) : [vazio]));
 }
 
+// a primeira foto é a capa do cartão no site
 function desenharFotos() {
   $("fotos").replaceChildren(
     ...fotos.map((foto, indice) => {
       const item = document.createElement("li");
       const imagem = Object.assign(document.createElement("img"), { src: foto.url ?? urlFoto(foto.caminho), alt: `Foto ${indice + 1}` });
+      const capa = document.createElement("span");
+      Object.assign(capa, { className: "capa", textContent: "Capa" });
       item.append(
         imagem,
-        criarBotao("Tirar", "", `Tirar a foto ${indice + 1}`, () => {
+        indice === 0
+          ? capa
+          : criarBotao("Usar como capa", "", `Usar a foto ${indice + 1} como capa`, () => {
+              fotos.unshift(...fotos.splice(indice, 1));
+              desenharFotos();
+            }),
+        criarBotao("Remover foto", "", `Remover a foto ${indice + 1}`, () => {
           if (foto.url) URL.revokeObjectURL(foto.url);
           fotos.splice(indice, 1);
           desenharFotos();
@@ -171,6 +216,23 @@ function desenharFotos() {
     })
   );
   $("escolher-fotos").hidden = fotos.length >= MAX_FOTOS;
+  desenharPrevia();
+}
+
+function desenharPrevia() {
+  const condicao = document.querySelector('input[name="condicao"]:checked')?.value;
+  const cartao = criarCartaoSeminovo({
+    nome: $("nome").value.trim() || "Modelo",
+    condicao,
+    fotos: fotos.map((foto) => foto.url ?? urlFoto(foto.caminho)),
+    bateria: Number($("bateria").value) || undefined,
+    descricao: $("descricao").value.trim(),
+  });
+  // o link é só imagem: na prévia ele não leva a lugar nenhum
+  const link = document.createElement("span");
+  Object.assign(link, { className: "link-zap", textContent: "Perguntar" });
+  cartao.append(link);
+  $("previa").replaceChildren(cartao);
 }
 
 function limparFotos() {
@@ -189,15 +251,17 @@ function abrirCadastro(aparelho = null) {
     $("bateria").value = aparelho.bateria ?? "";
     $("descricao").value = aparelho.descricao ?? "";
   }
+  $("campo-chave-nova").hidden = true;
   limparFotos();
   fotos = (aparelho?.fotos ?? []).map((caminho) => ({ caminho }));
+  mostrar("cadastro");
   desenharFotos();
   avisar("");
-  mostrar("cadastro");
   $("marca").focus();
 }
 
 async function removerAparelho(aparelho) {
+  ocupado(true);
   avisar(`Removendo ${aparelho.nome}…`);
   try {
     const apagar = (aparelho.fotos ?? []).filter((caminho) => caminho.startsWith(PASTA_FOTOS));
@@ -205,11 +269,15 @@ async function removerAparelho(aparelho) {
     desenharLista();
     avisar(`${aparelho.nome} removido. Sai do site em 1 a 2 minutos.`);
   } catch (erro) {
+    if (erro.status === 401) sair();
     avisar(explicar(erro), true);
+  } finally {
+    ocupado(false);
   }
 }
 
 async function carregar() {
+  $("tentar").hidden = true;
   avisar("Carregando…");
   try {
     const repositorio = await github("");
@@ -220,9 +288,13 @@ async function carregar() {
     mostrar("lista");
     avisar("");
   } catch (erro) {
-    const texto = explicar(erro);
     if (erro.status) sair();
-    avisar(texto, true);
+    // sem resposta do GitHub a chave guardada continua valendo: dá para tentar de novo ou sair, em vez de tela em branco
+    else {
+      $("tentar").hidden = false;
+      $("sair").hidden = false;
+    }
+    avisar(explicar(erro), true);
   }
 }
 
@@ -233,7 +305,11 @@ $("form-entrar").addEventListener("submit", (evento) => {
   carregar();
 });
 
-$("sair").addEventListener("click", () => {
+$("mostrar-chave").addEventListener("change", (evento) => ($("chave").type = evento.target.checked ? "text" : "password"));
+
+$("tentar").addEventListener("click", carregar);
+
+pedirConfirmacao($("sair"), "Sair e apagar a chave daqui", "Confirmar saída: a chave é apagada deste aparelho e vai precisar ser colada de novo", () => {
   sair();
   avisar("Você saiu deste aparelho. A chave foi apagada dele.");
 });
@@ -246,13 +322,15 @@ $("cancelar").addEventListener("click", () => {
   avisar("");
 });
 
+$("form-aparelho").addEventListener("input", desenharPrevia);
+
 $("arquivo-fotos").addEventListener("change", (evento) => {
   const escolhidas = [...evento.target.files];
   const cabem = MAX_FOTOS - fotos.length;
   fotos.push(...escolhidas.slice(0, cabem).map((arquivo) => ({ arquivo, url: URL.createObjectURL(arquivo) })));
-  avisar(escolhidas.length > cabem ? `Cabem só ${MAX_FOTOS} fotos; ${escolhidas.length - cabem === 1 ? "1 ficou" : `${escolhidas.length - cabem} ficaram`} de fora.` : "");
   evento.target.value = "";
   desenharFotos();
+  avisar(escolhidas.length > cabem ? `Cabem só ${MAX_FOTOS} fotos; ${escolhidas.length - cabem === 1 ? "1 ficou" : `${escolhidas.length - cabem} ficaram`} de fora.` : "");
 });
 
 $("form-aparelho").addEventListener("submit", async (evento) => {
@@ -261,17 +339,28 @@ $("form-aparelho").addEventListener("submit", async (evento) => {
     avisar("Adicione pelo menos 1 foto.", true);
     return;
   }
+  // chave vencida no meio do cadastro: a nova entra aqui mesmo, sem perder o que foi preenchido
+  const trocandoChave = !$("campo-chave-nova").hidden;
+  if (trocandoChave) {
+    const nova = $("chave-nova").value.trim();
+    if (!nova) {
+      avisar("Cole a chave nova no campo acima para publicar.", true);
+      $("chave-nova").focus();
+      return;
+    }
+    chave = nova;
+  }
   const nome = $("nome").value.trim();
   const carimbo = Date.now().toString(36); // nome novo a cada envio: o navegador não mostra a foto antiga guardada
   const id = editando?.id ?? `${simplificar(nome)}-${carimbo}`;
-  $("salvar").disabled = true;
+  ocupado(true);
   avisar("Preparando as fotos…");
   try {
     const caminhos = [];
     const novas = [];
     for (const [indice, foto] of fotos.entries()) {
       const caminho = foto.caminho ?? `${PASTA_FOTOS}${id}${editando ? `-${carimbo}` : ""}-${indice + 1}.jpg`;
-      if (!foto.caminho) novas.push({ caminho, base64: await paraBase64(await reduzir(foto.arquivo)) });
+      if (!foto.caminho) novas.push({ caminho, base64: await paraBase64(await reduzir(foto.arquivo, indice + 1)) });
       caminhos.push(caminho);
     }
     const aparelho = { ...editando, id, marca: $("marca").value.trim(), nome, condicao: document.querySelector('input[name="condicao"]:checked').value, fotos: caminhos };
@@ -287,14 +376,18 @@ $("form-aparelho").addEventListener("submit", async (evento) => {
     const mudar = (lista) => (editando ? lista.map((item) => (item.id === id ? aparelho : item)) : [aparelho, ...lista]);
     avisar("Publicando…");
     aparelhos = await gravar(`Painel: ${editando ? "atualiza" : "cadastra"} ${nome}`, mudar, novas, apagar);
+    if (trocandoChave) localStorage.setItem("chave-github", chave);
     limparFotos();
     desenharLista();
     mostrar("lista");
     avisar(`${nome} salvo. Aparece no site em 1 a 2 minutos.`);
   } catch (erro) {
-    avisar(explicar(erro), true);
+    if (erro.status === 401) {
+      $("campo-chave-nova").hidden = false;
+      avisar("A chave não vale mais. Cole uma chave nova no campo acima e toque em Salvar e publicar de novo. O que você preencheu continua aqui.", true);
+    } else avisar(explicar(erro), true);
   } finally {
-    $("salvar").disabled = false;
+    ocupado(false);
   }
 });
 

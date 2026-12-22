@@ -1,5 +1,6 @@
-/* vitrine de seminovos e recondicionados (ajudantes em comum.js); os aparelhos vêm de seminovos.json, gravado pelo painel */
+/* vitrine de seminovos e recondicionados (ajudantes e o cartão em comum.js); os aparelhos vêm de seminovos.json, gravado pelo painel */
 let itens = [];
+let carregou = true;
 const perguntasSobre = document.getElementById("perguntas-sobre");
 const textoPerguntas = perguntasSobre.textContent;
 let escolhido = null;
@@ -11,38 +12,51 @@ function escolherAparelho(item) {
   atualizarPerguntas(item && `${item.dataset.nome} (${item.dataset.condicao})`);
 }
 
-// de 0 a 3 fotos: nenhuma vira "Foto em breve"; mais de uma vira uma faixa que desliza para o lado
-function criarFotos({ nome, fotos, ilustrativa }) {
-  const alt = (indice) => (ilustrativa ? `Imagem ilustrativa de um ${nome}` : `Foto ${indice + 1} do ${nome} à venda`);
-  if (fotos.length === 1) return criarFoto(fotos[0], alt(0), "miniatura");
-  const caixa = document.createElement(fotos.length ? "div" : "span");
-  caixa.className = "miniatura";
-  if (!fotos.length) {
-    caixa.textContent = "Foto em breve";
-    return caixa;
-  }
-  caixa.classList.add("galeria");
-  Object.assign(caixa, { tabIndex: 0, role: "group" });
-  caixa.setAttribute("aria-label", `${fotos.length} fotos do ${nome}, deslize para ver`);
-  caixa.append(...fotos.map((foto, indice) => criarFoto(foto, alt(indice), "")));
-  return caixa;
+/* fotos ampliadas: no cartão a foto é pequena (72 px no celular), e é ela que o comprador quer ver */
+const janela = document.getElementById("fotos-ampliadas");
+const faixaFotos = janela.querySelector(".fotos-faixa");
+const pontosFotos = janela.querySelector(".pontos-fotos");
+
+function marcarPonto() {
+  const atual = Math.round(faixaFotos.scrollLeft / faixaFotos.clientWidth);
+  [...pontosFotos.children].forEach((ponto, indice) => ponto.setAttribute("aria-current", indice === atual));
 }
 
+function ampliar({ nome, condicao, fotos, descricao, ilustrativa }) {
+  document.getElementById("nome-ampliado").textContent = nome;
+  faixaFotos.replaceChildren(
+    ...fotos.map((foto, indice) => criarFoto(foto, ilustrativa ? `Imagem ilustrativa de um ${nome}` : `Foto ${indice + 1} de ${fotos.length} do ${nome}`, ""))
+  );
+  // pontos são botões: com mouse ou teclado não dá para deslizar a faixa com o dedo
+  pontosFotos.replaceChildren(
+    ...fotos.map((foto, indice) => {
+      const ponto = document.createElement("button");
+      ponto.type = "button";
+      ponto.setAttribute("aria-label", `Foto ${indice + 1}`);
+      ponto.addEventListener("click", () => faixaFotos.children[indice].scrollIntoView({ block: "nearest", inline: "start" }));
+      return ponto;
+    })
+  );
+  pontosFotos.hidden = fotos.length < 2;
+  const textoCondicao = `${condicao[0].toUpperCase()}${condicao.slice(1)}.`;
+  document.getElementById("texto-ampliado").textContent = descricao ? `${textoCondicao} ${descricao}` : textoCondicao;
+  janela.showModal();
+  faixaFotos.scrollLeft = 0;
+  marcarPonto();
+}
+
+faixaFotos.addEventListener("scroll", marcarPonto, { passive: true });
+document.getElementById("fechar-fotos").addEventListener("click", () => janela.close());
+// toque fora da janela fecha, como o Esc
+janela.addEventListener("click", (evento) => evento.target === janela && janela.close());
+
 function criarItem(aparelho) {
-  const { marca, nome, condicao, fotos = [], bateria, descricao, ilustrativa } = aparelho;
-  const item = document.createElement("li");
-  Object.assign(item.dataset, { marca, nome, condicao });
-  if (ilustrativa) item.dataset.ilustrativa = "";
-  const mensagem = `Oi! Quero saber sobre o ${nome} (${condicao}).`;
-  const titulo = document.createElement("strong");
-  titulo.textContent = nome;
-  const detalhe = document.createElement("span");
-  // descrição e bateria (porcentagem, nos iPhones) vêm do painel; sem elas, a linha fica como antes
-  const textoDescricao = descricao ? ` ${descricao.trim().replace(/([^.!?])$/, "$1.")}` : "";
-  const textoBateria = bateria ? ` Bateria ${bateria}%.` : "";
-  const textoFotos = fotos.length > 1 ? ` ${fotos.length} fotos.` : "";
-  detalhe.textContent = `${condicao[0].toUpperCase()}${condicao.slice(1)}.${textoDescricao}${textoBateria} 3 meses de garantia. Consulte valor.${textoFotos}`;
-  item.append(criarFotos({ nome, fotos, ilustrativa }), titulo, detalhe, linkZap("Perguntar", mensagem, `Perguntar sobre ${nome} no WhatsApp`));
+  const { marca, nome, condicao } = aparelho;
+  const item = criarCartaoSeminovo(aparelho);
+  Object.assign(item.dataset, { marca, nome });
+  if (aparelho.ilustrativa) item.dataset.ilustrativa = "";
+  item.querySelector("button.miniatura")?.addEventListener("click", () => ampliar(aparelho));
+  item.append(linkZap("Perguntar", `Oi! Quero saber sobre o ${nome} (${condicao}).`, `Perguntar sobre ${nome} no WhatsApp`));
   aoApontar(item, () => escolherAparelho(item));
   return item;
 }
@@ -74,7 +88,12 @@ function filtrar() {
     opcao.nextElementSibling.textContent = `${opcao.dataset.rotulo} ${achados.filter((item) => daCondicao(item, opcao.value)).length}`;
   });
   const visiveis = itens.filter((item) => !item.hidden).length;
+  // vitrine vazia (ou que não carregou) não é "nenhum com esse nome": sem nada para filtrar, "Ver todos" não ajuda
+  const semEstoque = itens.length === 0;
   document.getElementById("sem-resultado").hidden = visiveis > 0;
+  document.getElementById("nome-sem-resultado").hidden = semEstoque;
+  document.getElementById("estoque-vazio").hidden = !semEstoque;
+  document.getElementById("ver-todos").hidden = semEstoque;
   // foto real do painel não leva o aviso de imagem ilustrativa
   document.getElementById("aviso-fotos").hidden = !itens.some((item) => !item.hidden && "ilustrativa" in item.dataset);
   document.getElementById("resultado-busca").textContent =
@@ -84,7 +103,9 @@ function filtrar() {
   perguntasSobre.hidden = visiveis === 0;
   document.querySelector(".perguntas-rapidas").hidden = visiveis === 0;
   document.getElementById("perguntar-outro").href = linkWhatsapp(
-    busca ? `Oi! Vocês têm ${busca} seminovo ou recondicionado?` : "Oi! Quero saber de outro seminovo ou recondicionado."
+    busca ? `Oi! Vocês têm ${busca} seminovo ou recondicionado?`
+      : semEstoque ? "Oi! Quais seminovos ou recondicionados vocês têm?"
+      : "Oi! Quero saber de outro seminovo ou recondicionado."
   );
 }
 
@@ -99,11 +120,16 @@ document.getElementById("ver-todos").addEventListener("click", () => {
 
 // no-cache: o GitHub Pages guarda o arquivo por uns 10 minutos, e um aparelho recém-cadastrado precisa aparecer logo
 fetch("seminovos.json", { cache: "no-cache" })
-  .then((resposta) => (resposta.ok ? resposta.json() : []))
-  .catch(() => []) // sem a lista, a página mostra o caminho do WhatsApp em vez de ficar quebrada
+  .then((resposta) => (resposta.ok ? resposta.json() : Promise.reject(resposta.status)))
+  .catch(() => {
+    carregou = false;
+    return [];
+  })
   .then((aparelhos) => {
     itens = aparelhos.map(criarItem);
-    document.querySelector(".vitrine").append(...itens);
+    // sem a lista, a página mostra o caminho do WhatsApp em vez de ficar quebrada
+    if (!carregou) document.getElementById("estoque-vazio").firstChild.textContent = "Não consegui carregar a vitrine agora. Pergunte no WhatsApp o que tem disponível, e os novos estão na ";
+    document.querySelector(".vitrine").replaceChildren(...itens);
     filtrar();
     escolherAparelho(null);
   });
