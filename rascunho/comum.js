@@ -24,6 +24,14 @@ function criarFoto(src, alt, classe) {
   return imagem;
 }
 
+function criarSeta(passo, rotulo, acao) {
+  const seta = document.createElement("button");
+  Object.assign(seta, { type: "button", className: `seta ${passo < 0 ? "anterior" : "proxima"}` });
+  seta.setAttribute("aria-label", rotulo);
+  seta.addEventListener("click", () => acao(passo));
+  return seta;
+}
+
 /* cartão de seminovo: o mesmo na vitrine (seminovos.js) e na prévia do painel (painel.js) */
 function criarCartaoSeminovo({ nome, condicao, fotos = [], bateria, descricao, ilustrativa }) {
   const item = document.createElement("li");
@@ -39,9 +47,24 @@ function criarCartaoSeminovo({ nome, condicao, fotos = [], bateria, descricao, i
       const pontos = document.createElement("span");
       pontos.className = "pontos";
       pontos.append(...fotos.map(() => document.createElement("i")));
+      pontos.firstChild.className = "atual";
       capa.append(pontos);
     }
   } else capa.textContent = "Foto em breve";
+  // as setas ficam ao lado da capa, não dentro: botão dentro de botão não é permitido
+  const moldura = document.createElement("div");
+  moldura.className = "capa";
+  moldura.append(capa);
+  if (fotos.length > 1) {
+    let atual = 0;
+    const passar = (passo) => {
+      atual = (atual + passo + fotos.length) % fotos.length;
+      capa.dataset.foto = atual;
+      capa.querySelector("img").src = fotos[atual];
+      capa.querySelectorAll(".pontos i").forEach((ponto, indice) => ponto.classList.toggle("atual", indice === atual));
+    };
+    moldura.append(criarSeta(-1, `Foto anterior do ${nome}`, passar), criarSeta(1, `Próxima foto do ${nome}`, passar));
+  }
   const info = document.createElement("div");
   info.className = "info";
   const titulo = document.createElement("strong");
@@ -63,7 +86,7 @@ function criarCartaoSeminovo({ nome, condicao, fotos = [], bateria, descricao, i
   // bateria (porcentagem, nos iPhones) vem do painel; sem ela, a linha fica só com garantia e valor
   detalhe.textContent = `${bateria ? `Bateria ${bateria}%. ` : ""}3 meses de garantia. Consulte valor.`;
   info.append(detalhe);
-  item.append(capa, info);
+  item.append(moldura, info);
   return item;
 }
 

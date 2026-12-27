@@ -19,6 +19,9 @@ Loja de celular clara e sem surpresa: uma história contínua, em que um aparelh
 | Coral | `#EE7048` | somente o ponto da marca |
 | Verde zap | `#25C562` | somente o que abre o WhatsApp: botão cheio, borda dos botões de pergunta e sublinhado dos links (`.link-zap`) |
 
+## Logo
+Cabeça do personagem no círculo azul (opção B, 26/12/2026) ao lado de "gordocell.", em `rascunho/logo.png`. Nos ícones do painel, a mesma cabeça em fundo azul quadrado. Recorte original em `desenhos/logo/cabeca.png`.
+
 ## Fontes
 - **Bricolage Grotesque:** títulos e marca.
 - **DM Sans:** texto.
@@ -47,7 +50,7 @@ Troca de tela do aparelho e linha que avança com a rolagem. Hover com troca de 
 Rótulo pequeno acima do título (kicker/eyebrow).
 
 ## Proibido
-Laranja da Trocafone, blocos de cor que quebrem a continuidade, fundo escuro, fundo fotográfico ou amarelo, banner de promoção, três cartões iguais em fileira, degradê roxo-azul, emojis, logos de fabricantes como elemento de marca, parecer assistência autorizada, mascote, avaliações e estrelas inventadas.
+Laranja da Trocafone, blocos de cor que quebrem a continuidade, fundo escuro, fundo fotográfico ou amarelo, banner de promoção, três cartões iguais em fileira, degradê roxo-azul, emojis, logos de fabricantes como elemento de marca, parecer assistência autorizada, mascote fora da logo, avaliações e estrelas inventadas.
 
 ## Regras de conteúdo
 - Sem carrinho, pagamento, login ou banco de dados. Todo pedido vira mensagem pronta no WhatsApp.

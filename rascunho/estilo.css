@@ -31,7 +31,7 @@ img { max-width: 100%; height: auto; }
 .topo nav a { padding: 0.4rem 0; }
 .topo nav a[aria-current] { color: var(--azul); box-shadow: inset 0 -2px 0 var(--azul); }
 .marca { display: flex; align-items: center; font-size: 1.6rem; }
-.marca b { display: grid; place-items: center; width: 2rem; height: 2rem; margin-right: 0.5rem; border-radius: 50%; background: var(--azul); color: #fff; font-size: 1.1rem; }
+.marca img { width: 2.75rem; height: 2.75rem; margin-right: 0.6rem; }
 .marca i { font-style: normal; color: var(--coral); }
 
 /* texto encostado à esquerda e o aparelho logo depois dele, não na outra ponta da tela: assim os dois se leem juntos */
@@ -134,13 +134,23 @@ p, dd, summary { text-wrap: pretty; }
 .vitrine li { display: grid; grid-template-columns: 4.5rem minmax(0, 1fr) auto; gap: 0 1rem; align-items: center; padding: 1rem 0; border-bottom: 1px solid rgb(29 35 43 / 0.15); }
 .vitrine .carregando { display: block; color: var(--cinza); }
 /* a capa é um botão que amplia as fotos */
-.vitrine .miniatura { position: relative; align-self: start; width: 4.5rem; height: 4.5rem; overflow: hidden; padding: 0; border: 0; font: inherit; border-radius: 0.8rem; background: #fff; display: grid; place-items: center; text-align: center; font-size: 0.7rem; line-height: 1.2; color: var(--cinza); }
+.vitrine .capa { position: relative; align-self: start; }
+.vitrine .miniatura { position: relative; width: 4.5rem; height: 4.5rem; overflow: hidden; padding: 0; border: 0; font: inherit; border-radius: 0.8rem; background: #fff; display: grid; place-items: center; text-align: center; font-size: 0.7rem; line-height: 1.2; color: var(--cinza); }
 button.miniatura { cursor: zoom-in; }
 .vitrine .miniatura img { width: 100%; height: 100%; object-fit: cover; }
 /* mais de uma foto: pontos sobre a capa avisam que tem mais */
 .miniatura .pontos { position: absolute; left: 0; right: 0; bottom: 0.3rem; display: flex; justify-content: center; gap: 0.2rem; }
 .miniatura .pontos i { width: 0.35rem; height: 0.35rem; border-radius: 50%; background: #fff; box-shadow: 0 0 0 1px rgb(29 35 43 / 0.35); }
-.miniatura .pontos i:first-child { background: var(--tinta); }
+.miniatura .pontos i.atual { background: var(--azul); box-shadow: 0 0 0 1.5px #fff; }
+/* setas de foto: no cartão e nas fotos ampliadas */
+.seta { position: absolute; top: 50%; translate: 0 -50%; width: 2.75rem; height: 2.75rem; padding: 0; border: 0; border-radius: 50%; background: rgb(255 255 255 / 0.92); color: var(--tinta); box-shadow: 0 1px 4px rgb(29 35 43 / 0.35); cursor: pointer; display: grid; place-items: center; }
+.seta.anterior { left: 0.5rem; }
+.seta.proxima { right: 0.5rem; }
+.seta::before { content: ""; width: 0.65rem; height: 0.65rem; border: solid currentColor; border-width: 0 0 2.5px 2.5px; rotate: 45deg; translate: 0.15rem 0; }
+.seta.proxima::before { rotate: 225deg; translate: -0.15rem 0; }
+@media (hover: hover) { .seta:hover { background: var(--tinta); color: #fff; } }
+/* na capa de 72 px (celular e prévia do painel) as setas cobririam a foto: lá elas ficam só nas fotos ampliadas */
+.capa .seta { display: none; }
 .vitrine .info { display: grid; justify-items: start; gap: 0.15rem; }
 .vitrine strong { font: 600 1.4rem/1.15 "Bricolage Grotesque", sans-serif; }
 .vitrine .info span { font-size: 0.95rem; color: var(--cinza); }
@@ -156,6 +166,7 @@ button.miniatura { cursor: zoom-in; }
 .ampliada-topo { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: 0.75rem; }
 .ampliada h2 { font-size: 1.6rem; }
 .ampliada-topo .botao { padding: 0.45rem 1rem; font-size: 0.95rem; }
+.fotos-palco { position: relative; }
 .fotos-faixa { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; border-radius: 0.9rem; background: var(--tela); }
 .fotos-faixa img { flex: 0 0 100%; width: 100%; aspect-ratio: 3 / 4; max-height: calc(100svh - 12rem); object-fit: contain; scroll-snap-align: start; }
 .pontos-fotos { display: flex; justify-content: center; gap: 0.25rem; margin-top: 0.4rem; }
@@ -171,7 +182,9 @@ button.miniatura { cursor: zoom-in; }
   .pagina .vitrine { display: grid; grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr)); gap: 1.25rem; width: 100%; border-top: 0; }
   .pagina .vitrine li { grid-template-columns: minmax(0, 1fr); align-content: start; gap: 0.2rem; padding: 0.75rem 1rem 1rem; border: 0; background: #fff; border-radius: 1.25rem; box-shadow: 0 1px 3px rgb(29 35 43 / 0.1); }
   .pagina .vitrine li > * { grid-column: 1; grid-row: auto; }
-  .pagina .vitrine .miniatura { width: 100%; height: auto; aspect-ratio: 4 / 3; margin-bottom: 0.5rem; font-size: 0.9rem; background: var(--tela); }
+  .pagina .vitrine .capa { margin-bottom: 0.5rem; }
+  .pagina .capa .seta { display: grid; }
+  .pagina .vitrine .miniatura { width: 100%; height: auto; aspect-ratio: 4 / 3; font-size: 0.9rem; background: var(--tela); }
   .pagina .vitrine .link-zap { justify-self: start; }
   .pagina .vitrine li:focus-within { background: #fff; box-shadow: 0 0 0 2px var(--azul), 0 1px 3px rgb(29 35 43 / 0.1); }
 }
@@ -235,7 +248,7 @@ footer { padding: 3rem var(--margem) 2rem; font-size: 0.85rem; color: var(--cinz
   /* marca e menu na mesma linha: em duas o topo fixo tomava uns 100 px da tela do celular */
   .topo { flex-wrap: nowrap; gap: 0.25rem; padding-block: 0.55rem; }
   .marca { flex: none; font-size: 1.3rem; }
-  .marca b { width: 1.75rem; height: 1.75rem; margin-right: 0.4rem; font-size: 1rem; }
+  .marca img { width: 2.25rem; height: 2.25rem; margin-right: 0.4rem; }
   /* o menu rola de lado e vai até a borda da tela; o esmaecido à direita mostra que tem mais,
      e o padding da esquerda deixa o esmaecido de lá fora do primeiro item quando o menu está no início */
   .topo nav { flex: 1; min-width: 0; margin-right: calc(-1 * var(--margem)); padding-inline: 1rem var(--margem); flex-wrap: nowrap; overflow-x: auto; gap: 1.25rem; scrollbar-width: none; mask-image: linear-gradient(to right, transparent, #000 1rem, #000 80%, transparent); }

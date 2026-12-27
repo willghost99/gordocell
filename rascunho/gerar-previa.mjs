@@ -21,7 +21,7 @@ function montar(pagina, scripts, saida) {
   html = html
     .replace('<a href="privacidade.html">Privacidade</a>. ', "")
     .replace("</footer>", () => `<details><summary>Privacidade</summary>${privacidade}</details>\n  </footer>`)
-    .replace('href="favicon.svg"', () => `href="data:image/svg+xml;base64,${readFileSync(new URL("favicon.svg", import.meta.url)).toString("base64")}"`)
+    .replaceAll('"logo.png"', () => `"data:image/png;base64,${readFileSync(new URL("logo.png", import.meta.url)).toString("base64")}"`)
     .replaceAll('href="index.html', 'href="previa-gordocell.html')
     .replaceAll('href="seminovos.html', 'href="previa-seminovos.html')
     .replace('fetch("seminovos.json"', () => `fetch("${seminovos}"`)

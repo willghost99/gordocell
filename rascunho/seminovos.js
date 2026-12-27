@@ -17,31 +17,42 @@ const janela = document.getElementById("fotos-ampliadas");
 const faixaFotos = janela.querySelector(".fotos-faixa");
 const pontosFotos = janela.querySelector(".pontos-fotos");
 
+const fotoAtual = () => Math.round(faixaFotos.scrollLeft / faixaFotos.clientWidth);
+const mostrarFoto = (indice) => (faixaFotos.scrollLeft = indice * faixaFotos.clientWidth);
+
 function marcarPonto() {
-  const atual = Math.round(faixaFotos.scrollLeft / faixaFotos.clientWidth);
+  const atual = fotoAtual();
   [...pontosFotos.children].forEach((ponto, indice) => ponto.setAttribute("aria-current", indice === atual));
 }
 
-function ampliar({ nome, condicao, fotos, descricao, ilustrativa }) {
+// depois da última volta à primeira, como no cartão
+const setas = [[-1, "Foto anterior"], [1, "Próxima foto"]].map(([passo, rotulo]) =>
+  criarSeta(passo, rotulo, () => {
+    const total = faixaFotos.children.length;
+    mostrarFoto((fotoAtual() + passo + total) % total);
+  })
+);
+faixaFotos.after(...setas);
+
+function ampliar({ nome, condicao, fotos, descricao, ilustrativa }, inicial) {
   document.getElementById("nome-ampliado").textContent = nome;
   faixaFotos.replaceChildren(
     ...fotos.map((foto, indice) => criarFoto(foto, ilustrativa ? `Imagem ilustrativa de um ${nome}` : `Foto ${indice + 1} de ${fotos.length} do ${nome}`, ""))
   );
-  // pontos são botões: com mouse ou teclado não dá para deslizar a faixa com o dedo
   pontosFotos.replaceChildren(
     ...fotos.map((foto, indice) => {
       const ponto = document.createElement("button");
       ponto.type = "button";
       ponto.setAttribute("aria-label", `Foto ${indice + 1}`);
-      ponto.addEventListener("click", () => faixaFotos.children[indice].scrollIntoView({ block: "nearest", inline: "start" }));
+      ponto.addEventListener("click", () => mostrarFoto(indice));
       return ponto;
     })
   );
-  pontosFotos.hidden = fotos.length < 2;
+  [pontosFotos, ...setas].forEach((controle) => (controle.hidden = fotos.length < 2));
   const textoCondicao = `${condicao[0].toUpperCase()}${condicao.slice(1)}.`;
   document.getElementById("texto-ampliado").textContent = descricao ? `${textoCondicao} ${descricao}` : textoCondicao;
   janela.showModal();
-  faixaFotos.scrollLeft = 0;
+  mostrarFoto(inicial);
   marcarPonto();
 }
 
@@ -55,7 +66,9 @@ function criarItem(aparelho) {
   const item = criarCartaoSeminovo(aparelho);
   Object.assign(item.dataset, { marca, nome });
   if (aparelho.ilustrativa) item.dataset.ilustrativa = "";
-  item.querySelector("button.miniatura")?.addEventListener("click", () => ampliar(aparelho));
+  const capa = item.querySelector("button.miniatura");
+  // abre na foto que o cartão está mostrando
+  capa?.addEventListener("click", () => ampliar(aparelho, Number(capa.dataset.foto ?? 0)));
   item.append(linkZap("Perguntar", `Oi! Quero saber sobre o ${nome} (${condicao}).`, `Perguntar sobre ${nome} no WhatsApp`));
   aoApontar(item, () => escolherAparelho(item));
   return item;
