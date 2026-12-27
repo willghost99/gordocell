@@ -18,12 +18,5 @@
       "fotos/iphone-verde.jpg"
     ],
     "ilustrativa": true
-  },
-  {
-    "id": "motorola-edge",
-    "marca": "Motorola",
-    "nome": "Motorola Edge",
-    "condicao": "seminovo",
-    "fotos": []
   }
 ]
