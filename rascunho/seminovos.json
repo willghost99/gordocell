@@ -1,5 +1,16 @@
 [
   {
+    "id": "e13-my57216k",
+    "marca": "Motorola",
+    "nome": "E13",
+    "condicao": "recondicionado",
+    "fotos": [
+      "fotos/seminovos/e13-my57216k-1.jpg",
+      "fotos/seminovos/e13-my57216k-2.jpg"
+    ],
+    "descricao": "128gb, 8gb ram"
+  },
+  {
     "id": "galaxy-s22",
     "marca": "Samsung",
     "nome": "Galaxy S22",
