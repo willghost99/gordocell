@@ -1,3 +1,5 @@
+@font-face { font-family: "Bricolage Grotesque"; font-weight: 600 800; font-display: swap; src: url("fontes/bricolage-grotesque.woff2") format("woff2"); }
+@font-face { font-family: "DM Sans"; font-weight: 400 600; font-display: swap; src: url("fontes/dm-sans.woff2") format("woff2"); }
 :root {
   --gelo: #f5f6f2; --tinta: #1d232b; --cinza: #545c66; --azul: #3157e0; --menta: #dcede3; --coral: #ee7048; --zap: #25c562;
   --margem: clamp(1.25rem, 7vw, 7rem); --progresso: 0;

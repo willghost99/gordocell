@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <circle cx="32" cy="32" r="32" fill="#3157e0"/>
+  <!-- orelhas e rosto -->
+  <g fill="#ffb68a" stroke="#0b0f13" stroke-width="2.5">
+    <ellipse cx="13.5" cy="35" rx="4" ry="6"/>
+    <ellipse cx="50.5" cy="35" rx="4" ry="6"/>
+    <path d="M15 22h34v16c0 11-8 19-17 19s-17-8-17-19z"/>
+  </g>
+  <!-- barba -->
+  <path fill="#0b0f13" d="M14 36c3 1 4 4 6 7 3-3 7-4 12-4s9 1 12 4c2-3 3-6 6-7v3c0 11-8 19.500-18 19.500S14 50 14 39z"/>
+  <!-- sorriso -->
+  <path fill="#fff" d="M22.500 45.500c6 1 13 0 19-3-1 6-5 9-9.500 9s-8-2-9.500-6z"/>
+  <!-- cabelo e faixa -->
+  <path fill="#0b0f13" d="M13 23C12 12 21 6 32 6s20 6 19 17z"/>
+  <path fill="#8b98a3" stroke="#0b0f13" stroke-width="2" d="M12.500 18.500c12-4.500 27-4.500 39 0v6c-12-4-27-4-39 0z"/>
+  <!-- olho e sobrancelha -->
+  <circle cx="41" cy="33" r="4.800" fill="#fff" stroke="#0b0f13" stroke-width="1.500"/>
+  <circle cx="40" cy="34" r="2" fill="#0b0f13"/>
+  <path stroke="#0b0f13" stroke-width="3.500" stroke-linecap="round" d="M36 28.500l10-3"/>
+  <!-- lupa -->
+  <path stroke="#0b0f13" stroke-width="3" d="M26 22v5"/>
+  <circle cx="24" cy="33" r="7" fill="#d9f0f5" stroke="#0b0f13" stroke-width="3"/>
+  <circle cx="25" cy="34" r="2.500" fill="#0b0f13"/>
+  <circle cx="22" cy="30.500" r="1.400" fill="#fff"/>
+</svg>

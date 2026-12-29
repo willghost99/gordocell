@@ -20,13 +20,13 @@ Loja de celular clara e sem surpresa: uma história contínua, em que um aparelh
 | Verde zap | `#25C562` | somente o que abre o WhatsApp: botão cheio, borda dos botões de pergunta e sublinhado dos links (`.link-zap`) |
 
 ## Logo
-Cabeça do personagem no círculo azul (opção B, 26/12/2026) ao lado de "gordocell.", em `rascunho/logo.png`. Nos ícones do painel, a mesma cabeça em fundo azul quadrado. Recorte original em `desenhos/logo/cabeca.png`.
+Cabeça do personagem no círculo azul (opção B, 26/12/2026) ao lado de "gordocell.", em `rascunho/logo.png`. Na aba do navegador (`rascunho/favicon.svg`) e nos ícones do painel, a versão simplificada (opção C, 29/12/2026). Para redes sociais, a detalhada em `desenhos/logo/redes-sociais.png`. Recorte original em `desenhos/logo/cabeca.png`.
 
 ## Fontes
 - **Bricolage Grotesque:** títulos e marca.
 - **DM Sans:** texto.
 
-Hoje vêm do Google Fonts. Na versão publicada, hospedar junto do site (LGPD).
+Hospedadas no site, em `rascunho/fontes/` (LGPD): um arquivo variável por família, só com caracteres latinos.
 
 ## Layout
 Um fundo só, do topo ao rodapé, sem blocos de cor. Menu preso no topo, marcando a seção atual. Acima de 64rem (computador e tablet deitado), duas colunas: história à esquerda, aparelho preso à direita. O aparelho é **espelho visual** (`aria-hidden`): tudo que ele mostra também existe na coluna de texto, inclusive o botão de enviar. Até 64rem (celular e tablet em pé), uma coluna: o aparelho grande some e volta **compacto** (moldura de celular) em volta da mensagem e do botão do conserto. A foto da abertura fica sem moldura (deitada, a moldura de celular parecia tablet). Nessa faixa, uma barra verde fixa "Falar no WhatsApp" aparece fora da abertura e do conserto. Seminovos têm miniatura de 4,5rem ("Foto em breve" quando não há foto); o aparelho mostra a ficha (nome e condição), não repete a foto.
