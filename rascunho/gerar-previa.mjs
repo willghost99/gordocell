@@ -29,7 +29,7 @@ function montar(pagina, scripts, saida) {
     .replace('fetch("seminovos.json"', () => `fetch("${seminovos}"`)
     .replace(FOTOS, foto);
 
-  assert(!/(href|src)="(?!https:|data:|#|previa-)/.test(html), `${saida}: sobrou referência a arquivo local`);
+  assert(!/(href|src)="(?!https:|mailto:|data:|#|previa-)/.test(html), `${saida}: sobrou referência a arquivo local`);
   assert(!html.includes('url("fontes/'), `${saida}: sobrou fonte fora do arquivo`);
   writeFileSync(new URL(saida, import.meta.url), html);
   console.log(`${saida}: ${(Buffer.byteLength(html) / 1024 / 1024).toFixed(1)} MB`);
