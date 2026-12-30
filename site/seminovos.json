@@ -1,1 +1,11 @@
-[]
+[
+  {
+    "id": "e22-myar1rvi",
+    "marca": "Motorola",
+    "nome": "e22",
+    "condicao": "seminovo",
+    "fotos": [
+      "fotos/seminovos/e22-myar1rvi-1.jpg"
+    ]
+  }
+]
