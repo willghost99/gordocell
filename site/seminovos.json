@@ -1,15 +1,5 @@
 [
   {
-    "id": "galaxy-s22",
-    "marca": "Samsung",
-    "nome": "Galaxy S22",
-    "condicao": "recondicionado",
-    "fotos": [
-      "fotos/galaxy.jpg"
-    ],
-    "ilustrativa": true
-  },
-  {
     "id": "iphone-13",
     "marca": "Apple",
     "nome": "iPhone 13",
