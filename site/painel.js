@@ -1,18 +1,17 @@
-/* painel de cadastro de seminovos: grava seminovos.json e as fotos direto no repositório, pela API do GitHub;
-   o GitHub Pages publica sozinho em 1 a 2 minutos (criarCartaoSeminovo, da prévia, vem de comum.js) */
+/* painel de cadastro de seminovos: grava seminovos.json e as fotos no repositório, pela API do GitHub;
+   o login e a chave do GitHub ficam em functions/painel-api, na Cloudflare, que publica o site sozinha em 1 a 2 minutos
+   (criarCartaoSeminovo, da prévia, vem de comum.js) */
 const REPOSITORIO = "willghost99/gordocell";
 const RAMO = "main";
 const PASTA = "site/";
 const ARQUIVO = `${PASTA}seminovos.json`;
 const PASTA_FOTOS = "fotos/seminovos/"; // relativa a PASTA; o painel só apaga fotos daqui, nunca as do resto do site
 const AUTOR = { name: "willghost99", email: "207806040+willghost99@users.noreply.github.com" }; // noreply: o e-mail pessoal fica fora do histórico público
-const API = `https://api.github.com/repos/${REPOSITORIO}`;
-const BRUTO = `https://raw.githubusercontent.com/${REPOSITORIO}/${RAMO}/${PASTA}`; // foto recém-enviada aparece aqui antes do Pages publicar
+const BRUTO = `https://raw.githubusercontent.com/${REPOSITORIO}/${RAMO}/${PASTA}`; // foto recém-enviada aparece aqui antes de o site publicar
 const LADO_MAXIMO = 1000; // foto de câmera (uns 4 MB) cai para uns 150 KB
 const MAX_FOTOS = 3;
 
 const $ = (id) => document.getElementById(id);
-let chave = localStorage.getItem("chave-github");
 let aparelhos = [];
 let editando = null;
 let fotos = []; // { caminho } já publicada, ou { arquivo, url } escolhida agora
@@ -32,35 +31,35 @@ function mostrar(secao) {
   $("tentar").hidden = true;
 }
 
-function sair() {
-  chave = null;
-  localStorage.removeItem("chave-github");
-  mostrar("entrar");
-}
-
 // enquanto grava, nada mais responde: dois toques não disparam duas gravações, e cancelar não deixa a gravação solta
 function ocupado(sim) {
-  document.querySelectorAll(".painel button, .painel input, .painel textarea").forEach((campo) => (campo.disabled = sim));
+  document.querySelectorAll(".painel button, .painel input, .painel select, .painel textarea").forEach((campo) => (campo.disabled = sim));
   $("salvar").textContent = sim ? "Publicando…" : "Salvar e publicar";
 }
 
-async function github(caminho, { metodo = "GET", corpo } = {}) {
-  const resposta = await fetch(`${API}${caminho}`, {
-    method: metodo,
-    cache: "no-store",
-    headers: { Authorization: `Bearer ${chave}`, Accept: "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28" },
-    body: corpo && JSON.stringify(corpo),
-  });
-  if (!resposta.ok) throw Object.assign(new Error(`GitHub respondeu ${resposta.status}`), { status: resposta.status });
+async function pedir(rota, { metodo = "GET", corpo } = {}) {
+  const resposta = await fetch(`/painel-api${rota}`, { method: metodo, cache: "no-store", body: corpo && JSON.stringify(corpo) });
+  if (!resposta.ok) throw Object.assign(new Error(`resposta ${resposta.status}`), { status: resposta.status });
   return resposta.json();
+}
+
+const github = (caminho, opcoes) => pedir(`/github${caminho}`, opcoes);
+
+// o acesso fica num cookie que o JavaScript não lê; aqui guarda só o nome, para pedir a senha da pessoa certa quando vencer
+async function autenticar(senha) {
+  const pessoa = $("pessoa").value;
+  await pedir("/entrar", { metodo: "POST", corpo: { pessoa, senha } }).catch((erro) => Promise.reject(Object.assign(erro, { login: true })));
+  localStorage.setItem("painel-pessoa", pessoa);
 }
 
 function explicar(erro) {
   if (erro.foto) return `Não consegui abrir a foto ${erro.foto}. Tire outra ou escolha uma foto em JPG.`;
-  if (erro.status === 401) return "A chave não vale mais. Entre de novo com uma chave nova.";
-  if (erro.status === 403 || erro.status === 404) return "A chave não tem permissão para gravar no repositório.";
+  if (erro.status === 401) return erro.login ? "Nome ou senha não confere." : "Seu acesso venceu. Entre de novo com a sua senha.";
+  if (erro.status === 403 || erro.status === 404) return "A chave do GitHub guardada na Cloudflare não tem permissão para gravar.";
+  if (erro.status === 502) return "A chave do GitHub guardada na Cloudflare não vale mais. Cadastre uma nova lá.";
+  if (erro.status === 503) return "O login ainda não está configurado na Cloudflare: falta a chave ou uma das senhas.";
   // TypeError é o que o fetch lança quando não alcança o servidor
-  if (erro instanceof TypeError) return "Sem conexão com o GitHub. Confira a internet e tente de novo.";
+  if (erro instanceof TypeError) return "Sem conexão. Confira a internet e tente de novo.";
   return `Não deu certo (${erro.message}). Tente de novo.`;
 }
 
@@ -251,7 +250,7 @@ function abrirCadastro(aparelho = null) {
     $("bateria").value = aparelho.bateria ?? "";
     $("descricao").value = aparelho.descricao ?? "";
   }
-  $("campo-chave-nova").hidden = true;
+  $("campo-senha-de-novo").hidden = true;
   limparFotos();
   fotos = (aparelho?.fotos ?? []).map((caminho) => ({ caminho }));
   mostrar("cadastro");
@@ -269,7 +268,7 @@ async function removerAparelho(aparelho) {
     desenharLista();
     avisar(`${aparelho.nome} removido. Sai do site em 1 a 2 minutos.`);
   } catch (erro) {
-    if (erro.status === 401) sair();
+    if (erro.status === 401) mostrar("entrar");
     avisar(explicar(erro), true);
   } finally {
     ocupado(false);
@@ -283,35 +282,52 @@ async function carregar() {
     const repositorio = await github("");
     if (!repositorio.permissions?.push) throw Object.assign(new Error("sem permissão"), { status: 403 });
     aparelhos = await lerLista(RAMO);
-    localStorage.setItem("chave-github", chave);
     desenharLista();
     mostrar("lista");
     avisar("");
   } catch (erro) {
-    if (erro.status) sair();
-    // sem resposta do GitHub a chave guardada continua valendo: dá para tentar de novo ou sair, em vez de tela em branco
-    else {
-      $("tentar").hidden = false;
-      $("sair").hidden = false;
+    // sem login ainda não é erro: a tela de entrada já diz o que fazer
+    if (erro.status === 401) {
+      mostrar("entrar");
+      avisar("");
+      return;
     }
+    // o acesso continua valendo: dá para tentar de novo ou sair, em vez de tela em branco
+    mostrar(null);
+    $("tentar").hidden = false;
+    $("sair").hidden = false;
     avisar(explicar(erro), true);
   }
 }
 
-$("form-entrar").addEventListener("submit", (evento) => {
+$("form-entrar").addEventListener("submit", async (evento) => {
   evento.preventDefault();
-  chave = $("chave").value.trim();
-  $("chave").value = "";
-  carregar();
+  ocupado(true);
+  avisar("Entrando…");
+  try {
+    await autenticar($("senha").value);
+    $("senha").value = "";
+    await carregar();
+    if (!$("entrar").hidden) avisar("O navegador não guardou o acesso. Libere os cookies deste site e entre de novo.", true);
+  } catch (erro) {
+    avisar(explicar(erro), true);
+  } finally {
+    ocupado(false);
+  }
 });
 
-$("mostrar-chave").addEventListener("change", (evento) => ($("chave").type = evento.target.checked ? "text" : "password"));
+$("mostrar-senha").addEventListener("change", (evento) => ($("senha").type = evento.target.checked ? "text" : "password"));
 
 $("tentar").addEventListener("click", carregar);
 
-pedirConfirmacao($("sair"), "Sair e apagar a chave daqui", "Confirmar saída: a chave é apagada deste aparelho e vai precisar ser colada de novo", () => {
-  sair();
-  avisar("Você saiu deste aparelho. A chave foi apagada dele.");
+pedirConfirmacao($("sair"), "Confirmar saída", "Confirmar saída: a senha vai ser pedida de novo neste aparelho", async () => {
+  try {
+    await pedir("/sair", { metodo: "POST" });
+    mostrar("entrar");
+    avisar("Você saiu deste aparelho.");
+  } catch (erro) {
+    avisar(explicar(erro), true);
+  }
 });
 
 $("novo").addEventListener("click", () => abrirCadastro());
@@ -339,16 +355,12 @@ $("form-aparelho").addEventListener("submit", async (evento) => {
     avisar("Adicione pelo menos 1 foto.", true);
     return;
   }
-  // chave vencida no meio do cadastro: a nova entra aqui mesmo, sem perder o que foi preenchido
-  const trocandoChave = !$("campo-chave-nova").hidden;
-  if (trocandoChave) {
-    const nova = $("chave-nova").value.trim();
-    if (!nova) {
-      avisar("Cole a chave nova no campo acima para publicar.", true);
-      $("chave-nova").focus();
-      return;
-    }
-    chave = nova;
+  // acesso vencido no meio do cadastro: a senha entra aqui mesmo, sem perder o que foi preenchido
+  const pedindoSenha = !$("campo-senha-de-novo").hidden;
+  if (pedindoSenha && !$("senha-de-novo").value) {
+    avisar("Digite sua senha no campo acima para publicar.", true);
+    $("senha-de-novo").focus();
+    return;
   }
   const nome = $("nome").value.trim();
   const carimbo = Date.now().toString(36); // nome novo a cada envio: o navegador não mostra a foto antiga guardada
@@ -356,6 +368,11 @@ $("form-aparelho").addEventListener("submit", async (evento) => {
   ocupado(true);
   avisar("Preparando as fotos…");
   try {
+    if (pedindoSenha) {
+      await autenticar($("senha-de-novo").value);
+      $("senha-de-novo").value = "";
+      $("campo-senha-de-novo").hidden = true;
+    }
     const caminhos = [];
     const novas = [];
     for (const [indice, foto] of fotos.entries()) {
@@ -376,20 +393,20 @@ $("form-aparelho").addEventListener("submit", async (evento) => {
     const mudar = (lista) => (editando ? lista.map((item) => (item.id === id ? aparelho : item)) : [aparelho, ...lista]);
     avisar("Publicando…");
     aparelhos = await gravar(`Painel: ${editando ? "atualiza" : "cadastra"} ${nome}`, mudar, novas, apagar);
-    if (trocandoChave) localStorage.setItem("chave-github", chave);
     limparFotos();
     desenharLista();
     mostrar("lista");
     avisar(`${nome} salvo. Aparece no site em 1 a 2 minutos.`);
   } catch (erro) {
-    if (erro.status === 401) {
-      $("campo-chave-nova").hidden = false;
-      avisar("A chave não vale mais. Cole uma chave nova no campo acima e toque em Salvar e publicar de novo. O que você preencheu continua aqui.", true);
+    if (erro.status === 401 && !erro.login) {
+      $("campo-senha-de-novo").hidden = false;
+      avisar("Seu acesso venceu. Digite sua senha no campo acima e toque em Salvar e publicar de novo. O que você preencheu continua aqui.", true);
     } else avisar(explicar(erro), true);
   } finally {
     ocupado(false);
   }
 });
 
-if (chave) carregar();
-else mostrar("entrar");
+localStorage.removeItem("chave-github"); // sobra da versão antiga, que guardava a chave no aparelho
+$("pessoa").value = localStorage.getItem("painel-pessoa") ?? "";
+carregar();

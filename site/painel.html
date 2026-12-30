@@ -23,24 +23,20 @@
 
     <section id="entrar" hidden>
       <h1>Painel de seminovos</h1>
-      <p>Cole a chave do GitHub uma vez neste aparelho. Ela fica guardada só aqui.</p>
       <form id="form-entrar" class="formulario">
-        <label class="campo">Chave do GitHub
-          <input type="password" id="chave" autocomplete="off" required>
+        <label class="campo">Quem é você?
+          <select id="pessoa" autocomplete="username" required>
+            <option value="">Escolha seu nome</option>
+            <option value="henrique">Henrique</option>
+            <option value="william">William</option>
+          </select>
         </label>
-        <label class="mostrar-chave"><input type="checkbox" id="mostrar-chave"> Mostrar a chave</label>
+        <label class="campo">Senha
+          <input type="password" id="senha" autocomplete="current-password" required>
+        </label>
+        <label class="mostrar-senha"><input type="checkbox" id="mostrar-senha"> Mostrar a senha</label>
         <button class="botao" type="submit">Entrar</button>
       </form>
-      <details class="ajuda">
-        <summary>Como criar a chave</summary>
-        <ol>
-          <li>Entre no GitHub e abra a <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">página de chave nova</a> (Settings, Developer settings, Fine-grained tokens).</li>
-          <li>Nome: Painel GordoCell. Validade: 1 ano, por exemplo.</li>
-          <li>Em Repository access, escolha Only select repositories e marque gordocell.</li>
-          <li>Em Permissions, Repository permissions, deixe Contents em Read and write.</li>
-          <li>Toque em Generate token e copie a chave: ela aparece uma vez só.</li>
-        </ol>
-      </details>
     </section>
 
     <section id="lista" hidden>
@@ -89,8 +85,8 @@
           <!-- inert: é só a imagem do cartão, nada nele responde ao toque aqui -->
           <ul class="vitrine" id="previa" inert></ul>
         </div>
-        <label class="campo" id="campo-chave-nova" hidden>Chave nova do GitHub
-          <input type="password" id="chave-nova" autocomplete="off">
+        <label class="campo" id="campo-senha-de-novo" hidden>Sua senha do painel
+          <input type="password" id="senha-de-novo" autocomplete="current-password">
         </label>
         <p id="aviso-cadastro" class="recado" role="status"></p>
         <div class="acoes">
