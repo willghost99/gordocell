@@ -2,7 +2,7 @@
    o GitHub Pages publica sozinho em 1 a 2 minutos (criarCartaoSeminovo, da prévia, vem de comum.js) */
 const REPOSITORIO = "willghost99/gordocell";
 const RAMO = "main";
-const PASTA = "rascunho/";
+const PASTA = "site/";
 const ARQUIVO = `${PASTA}seminovos.json`;
 const PASTA_FOTOS = "fotos/seminovos/"; // relativa a PASTA; o painel só apaga fotos daqui, nunca as do resto do site
 const AUTOR = { name: "willghost99", email: "207806040+willghost99@users.noreply.github.com" }; // noreply: o e-mail pessoal fica fora do histórico público

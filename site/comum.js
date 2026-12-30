@@ -1,4 +1,4 @@
-const NUMERO_WHATSAPP = "5511988468333"; // teste: confirmar antes de publicar
+const NUMERO_WHATSAPP = "5511936185489";
 const linkWhatsapp = (mensagem) => `https://wa.me/${NUMERO_WHATSAPP}?text=${encodeURIComponent(mensagem)}`;
 
 function linkZap(texto, mensagem, rotulo) {

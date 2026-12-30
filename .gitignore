@@ -6,9 +6,9 @@ CLAUDE.md
 skills-lock.json
 desenhos/
 
-# saída do rascunho/gerar-previa.mjs
-rascunho/previa-*.html
+# saída do gerar-previa.mjs
+/previa-*.html
 
 # originais grandes e foto recusada; o site usa as versões reduzidas
-rascunho/fotos/originais/
-rascunho/fotos/fundo-sao-paulo.jpg
+site/fotos/originais/
+site/fotos/fundo-sao-paulo.jpg

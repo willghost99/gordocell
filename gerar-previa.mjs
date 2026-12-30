@@ -1,11 +1,12 @@
-// Junta cada página do rascunho num único HTML que abre com duplo clique (saída, não fonte).
+// Junta cada página do site num único HTML que abre com duplo clique (saída, não fonte).
 // As duas prévias se ligam pelo nome do arquivo: mande as duas juntas, na mesma pasta.
 import { readFileSync, writeFileSync } from "node:fs";
 import { strict as assert } from "node:assert";
 
-const ler = (nome) => readFileSync(new URL(nome, import.meta.url), "utf8");
-const foto = (nome) => `data:image/jpeg;base64,${readFileSync(new URL(nome, import.meta.url)).toString("base64")}`;
-const fonte = (_, nome) => `url("data:font/woff2;base64,${readFileSync(new URL(nome, import.meta.url)).toString("base64")}")`;
+const SITE = new URL("site/", import.meta.url);
+const ler = (nome) => readFileSync(new URL(nome, SITE), "utf8");
+const foto = (nome) => `data:image/jpeg;base64,${readFileSync(new URL(nome, SITE)).toString("base64")}`;
+const fonte = (_, nome) => `url("data:font/woff2;base64,${readFileSync(new URL(nome, SITE)).toString("base64")}")`;
 const FOTOS = /fotos\/[\w/-]+\.jpg/g; // inclui fotos/seminovos/, onde o painel grava
 // a prévia abre sem servidor e não lê outro arquivo: a lista de seminovos vai dentro dela, já com as fotos
 const seminovos = `data:application/json;base64,${Buffer.from(ler("seminovos.json").replace(FOTOS, foto)).toString("base64")}`;
@@ -22,7 +23,7 @@ function montar(pagina, scripts, saida) {
   html = html
     .replace('<a href="privacidade.html">Privacidade</a>. ', "")
     .replace("</footer>", () => `<details><summary>Privacidade</summary>${privacidade}</details>\n  </footer>`)
-    .replaceAll('"logo.png"', () => `"data:image/png;base64,${readFileSync(new URL("logo.png", import.meta.url)).toString("base64")}"`)
+    .replaceAll('"logo.png"', () => `"data:image/png;base64,${readFileSync(new URL("logo.png", SITE)).toString("base64")}"`)
     .replace('"favicon.svg"', () => `"data:image/svg+xml;base64,${Buffer.from(ler("favicon.svg")).toString("base64")}"`)
     .replaceAll('href="index.html', 'href="previa-gordocell.html')
     .replaceAll('href="seminovos.html', 'href="previa-seminovos.html')
