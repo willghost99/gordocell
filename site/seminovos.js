@@ -65,7 +65,6 @@ function criarItem(aparelho) {
   const { marca, nome, condicao } = aparelho;
   const item = criarCartaoSeminovo(aparelho);
   Object.assign(item.dataset, { marca, nome });
-  if (aparelho.ilustrativa) item.dataset.ilustrativa = "";
   const capa = item.querySelector("button.miniatura");
   // abre na foto que o cartão está mostrando
   capa?.addEventListener("click", () => ampliar(aparelho, Number(capa.dataset.foto ?? 0)));
@@ -107,8 +106,6 @@ function filtrar() {
   document.getElementById("nome-sem-resultado").hidden = semEstoque;
   document.getElementById("estoque-vazio").hidden = !semEstoque;
   document.getElementById("ver-todos").hidden = semEstoque;
-  // foto real do painel não leva o aviso de imagem ilustrativa
-  document.getElementById("aviso-fotos").hidden = !itens.some((item) => !item.hidden && "ilustrativa" in item.dataset);
   document.getElementById("resultado-busca").textContent =
     visiveis === 0 ? "Nenhum aparelho encontrado." : `${visiveis} ${visiveis === 1 ? "aparelho encontrado" : "aparelhos encontrados"}.`;
   // perguntas nunca falam de um aparelho fora da lista, e somem quando a lista fica vazia
