@@ -40,8 +40,10 @@
     </section>
 
     <section id="lista" hidden>
-      <h1>Seminovos à venda</h1>
-      <button type="button" class="botao" id="novo">Cadastrar aparelho</button>
+      <div class="lista-topo">
+        <h1>Seminovos à venda <span id="quantos"></span></h1>
+        <button type="button" class="botao" id="novo">Cadastrar aparelho</button>
+      </div>
       <ul id="aparelhos" class="aparelhos"></ul>
       <p><a href="seminovos.html" target="_blank" rel="noopener">Ver a página no site</a></p>
     </section>
@@ -80,7 +82,8 @@
             <input type="file" id="arquivo-fotos" accept="image/*" multiple class="so-leitor">
           </label>
         </fieldset>
-        <div class="previa">
+        <!-- "pagina": no tablet e no computador a prévia usa o cartão da grade do site -->
+        <div class="previa pagina">
           <p class="dica-campo">Como vai aparecer no site:</p>
           <!-- inert: é só a imagem do cartão, nada nele responde ao toque aqui -->
           <ul class="vitrine" id="previa" inert></ul>

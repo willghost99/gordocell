@@ -162,15 +162,17 @@ function itemDaLista(aparelho) {
   const item = document.createElement("li");
   const foto = aparelho.fotos?.[0];
   const imagem = document.createElement(foto ? "img" : "span");
-  if (foto) Object.assign(imagem, { src: urlFoto(foto), alt: "", width: 64, height: 64 });
+  if (foto) Object.assign(imagem, { src: urlFoto(foto), alt: "", width: 400, height: 400 });
   else Object.assign(imagem, { className: "sem-foto", textContent: "Sem foto" });
   const nome = document.createElement("strong");
   nome.textContent = aparelho.nome;
+  const condicao = document.createElement("span");
+  condicao.className = `condicao ${aparelho.condicao}`;
+  condicao.textContent = `${aparelho.condicao[0].toUpperCase()}${aparelho.condicao.slice(1)}`;
   const resumo = document.createElement("span");
   resumo.className = "resumo";
   const quantas = aparelho.fotos?.length ?? 0;
   resumo.textContent = [
-    `${aparelho.condicao[0].toUpperCase()}${aparelho.condicao.slice(1)}`,
     quantas > 1 ? `${quantas} fotos` : quantas && "1 foto", // sem foto, o quadrado já diz
     aparelho.bateria && `Bateria ${aparelho.bateria}%`,
   ].filter(Boolean).join(" · ");
@@ -179,13 +181,14 @@ function itemDaLista(aparelho) {
   const remover = criarBotao("Remover", "vazado", `Remover ${aparelho.nome}`);
   pedirConfirmacao(remover, "Confirmar remoção", `Confirmar remoção do ${aparelho.nome}`, () => removerAparelho(aparelho));
   acoes.append(criarBotao("Editar", "vazado", `Editar ${aparelho.nome}`, () => abrirCadastro(aparelho)), remover);
-  item.append(imagem, nome, resumo, acoes);
+  item.append(imagem, nome, condicao, resumo, acoes);
   return item;
 }
 
 function desenharLista() {
   const vazio = document.createElement("li");
-  vazio.textContent = "Nenhum aparelho cadastrado.";
+  Object.assign(vazio, { className: "vazio", textContent: "Nenhum aparelho cadastrado." });
+  $("quantos").textContent = aparelhos.length ? `(${aparelhos.length})` : "";
   $("aparelhos").replaceChildren(...(aparelhos.length ? aparelhos.map(itemDaLista) : [vazio]));
 }
 

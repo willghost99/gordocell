@@ -1,6 +1,9 @@
 /* painel de cadastro: usa as cores, botões e campos de estilo.css; aqui só o que é do painel */
-.painel { display: grid; gap: 1.5rem; width: min(100%, 34rem); padding: 1.5rem var(--margem) 4rem; }
+.painel { display: grid; gap: 1.5rem; width: min(100%, 90rem); padding: 1.5rem var(--margem) 4rem; }
 .painel section { display: grid; gap: 1.25rem; align-content: start; }
+/* só a lista usa a largura toda: campo e recado compridos demais cansam a leitura */
+#entrar { width: min(100%, 27rem); }
+.formulario, .painel > .recado { width: min(100%, 34rem); }
 .painel h1 { font-size: clamp(2.25rem, 9vw, 3rem); }
 .botao.pequeno { padding: 0.45rem 1rem; font-size: 0.95rem; }
 .botao:disabled { opacity: 0.55; cursor: progress; }
@@ -12,6 +15,7 @@
 .campo textarea { font: inherit; font-weight: 400; color: var(--tinta); background: #fff; border: 1px solid rgb(29 35 43 / 0.18); border-radius: 0.7rem; padding: 0.7rem 0.9rem; resize: vertical; }
 /* dica logo abaixo do campo a que se refere, não no espaço entre campos */
 .dica-campo { margin-top: -0.85rem; font-size: 0.9rem; color: var(--cinza); }
+.previa { padding: 0; }
 .previa .dica-campo { margin: 0 0 0.5rem; }
 .acoes { display: grid; gap: 0.75rem; }
 .mostrar-senha { display: flex; align-items: center; gap: 0.5rem; margin-top: -0.6rem; font-size: 0.95rem; cursor: pointer; }
@@ -26,14 +30,20 @@
 #escolher-fotos { justify-self: start; }
 #escolher-fotos:focus-within { outline: 3px solid var(--azul); outline-offset: 3px; }
 
-.aparelhos { list-style: none; border-top: 2px solid var(--tinta); }
-.aparelhos li { display: grid; grid-template-columns: 4rem minmax(0, 1fr); gap: 0.2rem 1rem; align-items: center; padding: 1rem 0; border-bottom: 1px solid rgb(29 35 43 / 0.15); }
-.aparelhos img, .aparelhos .sem-foto { grid-row: 1 / span 3; align-self: start; width: 4rem; height: 4rem; object-fit: cover; border-radius: 0.7rem; background: #fff; }
-.aparelhos .sem-foto { display: grid; place-items: center; font-size: 0.75rem; color: var(--cinza); }
-.aparelhos strong { font: 600 1.25rem "Bricolage Grotesque", sans-serif; }
-.aparelhos .resumo { font-size: 0.9rem; color: var(--cinza); }
-.aparelhos .acoes-item { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.3rem; }
-.aparelhos .acoes-item button { padding: 0.4rem 0.9rem; font-size: 0.9rem; }
+.lista-topo { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem 2rem; }
+#quantos { font-weight: 600; color: var(--cinza); }
+.aparelhos { list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; }
+.aparelhos li { display: flex; flex-direction: column; align-items: flex-start; gap: 0.25rem; padding: 0.6rem; background: #fff; border-radius: 1.25rem; box-shadow: 0 1px 3px rgb(29 35 43 / 0.1); }
+.aparelhos .vazio { grid-column: 1 / -1; padding: 1.5rem; color: var(--cinza); }
+.aparelhos img, .aparelhos .sem-foto { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 0.9rem; background: var(--tela); margin-bottom: 0.35rem; }
+.aparelhos .sem-foto { display: grid; place-items: center; font-size: 0.9rem; color: var(--cinza); }
+.aparelhos strong { font: 600 1.15rem/1.15 "Bricolage Grotesque", sans-serif; overflow-wrap: anywhere; }
+.aparelhos .condicao { font-size: 0.8rem; font-weight: 600; padding: 0.1rem 0.6rem; border-radius: 1rem; background: var(--menta); }
+.aparelhos .recondicionado { background: #e2e9fb; }
+.aparelhos .resumo { font-size: 0.85rem; color: var(--cinza); }
+/* no pé do cartão: com nomes de tamanhos diferentes, os botões da mesma linha continuam alinhados */
+.aparelhos .acoes-item { display: flex; flex-wrap: wrap; gap: 0.4rem; width: 100%; margin-top: auto; padding-top: 0.5rem; }
+.aparelhos .acoes-item button { flex: 1 1 auto; min-height: 2.75rem; padding: 0.3rem 0.35rem; font-size: 0.85rem; }
 .botao.perigo { background: var(--coral); border-color: var(--coral); color: var(--tinta); }
 
 /* sair longe da marca e dos botões de uso, no fim da página: o toque acidental fica difícil */
@@ -42,3 +52,16 @@
 .recado:empty { display: none; }
 .recado { padding: 0.85rem 1rem; border-radius: 0.7rem; background: var(--menta); }
 .recado.erro { background: rgb(238 112 72 / 0.18); }
+
+@media (min-width: 48rem) {
+  .aparelhos { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; }
+  .aparelhos li { padding: 0.75rem; }
+  .aparelhos .acoes-item button { font-size: 0.95rem; }
+}
+@media (min-width: 64rem) {
+  .aparelhos { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  /* a prévia fica ao lado e acompanha a rolagem: dá para ver o cartão mudar enquanto se digita */
+  #form-aparelho { grid-template-columns: minmax(0, 34rem) 19rem; column-gap: 4rem; width: 100%; }
+  #form-aparelho > * { grid-column: 1; }
+  #form-aparelho > .previa { grid-column: 2; grid-row: 1 / span 8; align-self: start; position: sticky; top: 7rem; }
+}
