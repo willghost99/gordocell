@@ -1,12 +1,1 @@
-[
-  {
-    "id": "iphone-13",
-    "marca": "Apple",
-    "nome": "iPhone 13",
-    "condicao": "seminovo",
-    "fotos": [
-      "fotos/iphone-verde.jpg"
-    ],
-    "ilustrativa": true
-  }
-]
+[]
