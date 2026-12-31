@@ -24,7 +24,7 @@ function montar(pagina, scripts, saida) {
     .replace('<a href="privacidade.html">Privacidade</a>. ', "")
     .replace("</footer>", () => `<details><summary>Privacidade</summary>${privacidade}</details>\n  </footer>`)
     .replaceAll('"logo.png"', () => `"data:image/png;base64,${readFileSync(new URL("logo.png", SITE)).toString("base64")}"`)
-    .replace('"favicon.svg"', () => `"data:image/svg+xml;base64,${Buffer.from(ler("favicon.svg")).toString("base64")}"`)
+    .replace(/"([\w-]+\.svg)"/g, (_, nome) => `"data:image/svg+xml;base64,${Buffer.from(ler(nome)).toString("base64")}"`)
     .replaceAll('href="index.html', 'href="previa-gordocell.html')
     .replaceAll('href="seminovos.html', 'href="previa-seminovos.html')
     .replace('fetch("seminovos.json"', () => `fetch("${seminovos}"`)

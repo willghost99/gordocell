@@ -2,7 +2,8 @@
 @font-face { font-family: "DM Sans"; font-weight: 400 600; font-display: swap; src: url("fontes/dm-sans.woff2") format("woff2"); }
 :root {
   --gelo: #f5f6f2; --tinta: #1d232b; --cinza: #545c66; --azul: #3157e0; --menta: #dcede3; --coral: #ee7048; --zap: #25c562;
-  --margem: clamp(1.25rem, 7vw, 7rem); --progresso: 0;
+  /* em tela larga a margem cresce e o conteúdo para em 80rem: topo, página e rodapé seguem a mesma linha */
+  --margem: max(clamp(1.25rem, 7vw, 7rem), (100vw - 80rem) / 2); --progresso: 0;
   --moldura: linear-gradient(145deg, #9aa3ab, #1d232b 28%, #0b0f13 72%, #747e87); --tela: #eef1ee;
 }
 ::selection { background: rgb(49 87 224 / 0.2); }
@@ -36,12 +37,13 @@ img { max-width: 100%; height: auto; }
 .marca img { width: 2.75rem; height: 2.75rem; margin-right: 0.6rem; }
 .marca i { font-style: normal; color: var(--coral); }
 
-/* texto encostado à esquerda e o aparelho logo depois dele, não na outra ponta da tela: assim os dois se leem juntos */
-.jornada { display: grid; grid-template-columns: minmax(0, 40rem) 20rem; justify-content: start; column-gap: clamp(3rem, 6vw, 6rem); padding: 0 var(--margem); }
-.historia { position: relative; padding-left: 2.5rem; }
-.faixa, .faixa::after { position: absolute; left: 0; bottom: 0; width: 3px; }
-.faixa { top: 7rem; background: rgb(29 35 43 / 0.1); }
-.faixa::after { content: ""; top: 0; background: var(--azul); transform-origin: top; transform: scaleY(var(--progresso)); }
+/* texto alinhado ao logo e aparelho alinhado ao fim do menu; os cards e o halo ocupam o espaço entre os dois */
+.jornada { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); column-gap: clamp(2rem, 4vw, 4rem); padding: 0 var(--margem); overflow-x: clip; /* o halo passa da borda; "hidden" soltaria o aparelho preso */ }
+.historia { position: relative; }
+.faixa, .faixa::after { position: absolute; bottom: 0; width: 3px; }
+/* na margem, para não empurrar o texto para dentro do logo */
+.faixa { left: -2.5rem; top: 7rem; background: rgb(29 35 43 / 0.1); }
+.faixa::after { content: ""; left: 0; top: 0; background: var(--azul); transform-origin: top; transform: scaleY(var(--progresso)); }
 
 .momento { min-height: 85svh; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 1.1rem; padding: 3rem 0; scroll-margin-top: 4.5rem; }
 .momento > p { max-width: 32rem; font-size: 1.2rem; color: var(--cinza); }
@@ -202,10 +204,20 @@ details { border-bottom: 1px solid rgb(29 35 43 / 0.2); }
 summary { cursor: pointer; font-weight: 600; font-size: 1.15rem; padding: 1.1rem 0; }
 details p { color: var(--cinza); padding-bottom: 1.1rem; }
 
-/* 8rem a menos que a tela: o rodapé cabe embaixo sem empurrar o aparelho para trás do menu */
-.palco { position: sticky; top: 4.5rem; height: calc(100svh - 12.5rem); align-self: start; display: grid; place-items: center start; perspective: 1400px; }
+/* menor que a tela, e a margem negativa usa o respiro do rodapé: no fim da página o aparelho não entra atrás do menu */
+/* 6rem livres na coluna: é onde o card da esquerda se apoia sem encostar no texto */
+.palco { --aparelho: min(23rem, 100% - 6rem, (100svh - 12.5rem) / 2); position: sticky; top: 5.5rem; height: calc(100svh - 11.5rem); margin-bottom: -3rem; align-self: start; display: grid; place-items: center end; perspective: 1400px; }
+/* halo centrado no aparelho: ancora ele no fundo claro */
+.palco::before { content: ""; position: absolute; z-index: -1; inset: -1rem -9rem -1rem auto; width: calc(var(--aparelho) + 18rem); background: radial-gradient(closest-side, rgb(49 87 224 / 0.2) 35%, rgb(37 197 98 / 0.07) 72%, transparent); }
+/* provas ao lado do aparelho, só na abertura: nas outras cenas ele mostra outra coisa */
+.card-flutuante { position: absolute; display: flex; align-items: center; gap: 0.5rem; padding: 0.6rem 0.85rem; font-size: 0.85rem; font-weight: 600; line-height: 1.3; background: rgb(255 255 255 / 0.9); backdrop-filter: blur(8px); border: 1px solid rgb(29 35 43 / 0.1); border-radius: 0.9rem; box-shadow: 0 0.5rem 1.25rem rgb(29 55 70 / 0.12); opacity: 0; visibility: hidden; transition: opacity 0.45s, visibility 0s 0.45s; }
+.card-flutuante img { flex: none; width: 1.25rem; height: 1.25rem; }
+.palco:has([data-nome="vitrine"].ativa) .card-flutuante { opacity: 1; visibility: visible; transition: opacity 0.45s; }
+/* altura medida a partir do meio do aparelho: acima e abaixo dos balões em qualquer tamanho de tela */
+.card-entrega { top: calc(50% - var(--aparelho) * 0.62); right: calc(var(--aparelho) - 3.75rem); width: 11.25rem; }
+.card-horario { bottom: calc(50% - var(--aparelho) * 0.75); right: -1.5rem; width: 13.5rem; }
 .aparelho {
-  width: min(20rem, 100%, calc((100svh - 14rem) / 2.1)); padding: 0.65rem; border-radius: 3rem;
+  width: var(--aparelho); padding: 0.65rem; border-radius: 3rem;
   background: var(--moldura);
   box-shadow: -0.75rem 2rem 3rem rgb(29 55 70 / 0.26), inset 0 0 0 1px rgb(255 255 255 / 0.3);
   transform: rotateY(-12deg) rotateX(3deg);
@@ -289,6 +301,6 @@ footer { padding: 3rem var(--margem) 2rem; font-size: 0.85rem; color: var(--cinz
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .cena, .barra-zap { transform: none; transition: none !important; }
+  .cena, .barra-zap, .card-flutuante { transform: none; transition: none !important; }
   .etiquetas span { animation: none; }
 }

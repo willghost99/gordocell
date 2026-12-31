@@ -1,5 +1,5 @@
 /* painel de cadastro: usa as cores, botões e campos de estilo.css; aqui só o que é do painel */
-.painel { display: grid; gap: 1.5rem; width: min(100%, 90rem); padding: 1.5rem var(--margem) 4rem; }
+.painel { display: grid; gap: 1.5rem; padding: 1.5rem var(--margem) 4rem; }
 .painel section { display: grid; gap: 1.25rem; align-content: start; }
 /* só a lista usa a largura toda: campo e recado compridos demais cansam a leitura */
 #entrar { width: min(100%, 27rem); }
