@@ -18,7 +18,7 @@ const privacidade = ler("privacidade.html")
   .replace(/<p><a href="index\.html">.*?<\/p>/, "");
 
 function montar(pagina, scripts, saida) {
-  let html = ler(pagina).replace('<link rel="stylesheet" href="estilo.css">', () => `<style>\n${ler("estilo.css").replace(/url\("(fontes\/[^"]+)"\)/g, fonte)}</style>`);
+  let html = ler(pagina).replace('<link rel="stylesheet" href="estilo.css?v=2">', () => `<style>\n${ler("estilo.css").replace(/url\("(fontes\/[^"]+)"\)/g, fonte)}</style>`);
   for (const script of scripts) html = html.replace(`<script src="${script}"></script>`, () => `<script>\n${ler(script)}</script>`);
   html = html
     .replace('<a href="privacidade.html">Privacidade</a>. ', "")
