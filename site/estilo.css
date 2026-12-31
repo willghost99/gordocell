@@ -102,15 +102,15 @@ p, dd, summary { text-wrap: pretty; }
 .marcas li { display: grid; align-content: start; gap: 0.15rem; padding: 0.75rem 1rem 1rem; background: #fff; border-radius: 1.25rem; box-shadow: 0 1px 3px rgb(29 35 43 / 0.1); }
 .marcas img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 0.9rem; margin-bottom: 0.5rem; }
 .marcas strong { font: 600 1.3rem "Bricolage Grotesque", sans-serif; margin-bottom: 0.2rem; }
-/* em tinta: o sublinhado verde já diz "abre no WhatsApp"; azul e verde juntos em 12 links pesava */
-.marcas a { font-weight: 600; color: var(--tinta); padding: 0.6rem 0; }
-.marcas a:last-child { color: var(--cinza); }
+.marcas .opcao span { font-size: 0.95rem; font-weight: 600; }
+.marcas .botao { margin-top: 0.75rem; }
+.marcas .link-zap { justify-self: center; font-weight: 600; color: var(--cinza); padding: 0.6rem 0; }
 .marcas li:focus-within { box-shadow: 0 0 0 2px var(--azul), 0 1px 3px rgb(29 35 43 / 0.1); }
 .vitrine li:focus-within { background: rgb(49 87 224 / 0.06); }
 #sem-resultado p { max-width: 36rem; }
 /* hierarquia: o iPhone, o mais procurado, ocupa a linha inteira com foto ao lado */
-.marcas li:first-child { grid-column: 1 / -1; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); column-gap: 1.25rem; }
-.marcas li:first-child img { grid-row: 1 / span 6; aspect-ratio: 1; align-self: start; margin: 0; object-position: 50% 60%; }
+.marcas li:first-child { grid-column: 1 / -1; grid-template-rows: repeat(3, auto) 1fr; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); column-gap: 1.25rem; }
+.marcas li:first-child img { grid-row: 1 / span 4; aspect-ratio: 1; align-self: start; margin: 0; }
 .marcas li:first-child > :not(img) { grid-column: 2; }
 .marcas li:first-child strong { font-size: 1.6rem; }
 /* chamada para seminovos.html, no mesmo cartão branco dos novos */
@@ -270,7 +270,6 @@ footer { padding: 3rem var(--margem) 2rem; font-size: 0.85rem; color: var(--cinz
   .momento { min-height: 0; padding: 3.5rem 0; scroll-margin-top: 4rem; }
   .momento.inicio { min-height: 0; padding: 1.5rem 0 1rem; }
   .loja { padding-top: 3.5rem; }
-  .marcas img { aspect-ratio: 16 / 9; }
   /* no celular o aparelho grande empurrava o formulário; ele volta compacto em volta do envio do conserto */
   .palco { display: none; }
   .envio {
@@ -294,8 +293,8 @@ footer { padding: 3rem var(--margem) 2rem; font-size: 0.85rem; color: var(--cinz
 @media (max-width: 30rem) {
   /* cartões em coluna, foto em cima: lado a lado, os nomes longos quebravam ("iPhone 18 Pro / Max") */
   .marcas { grid-template-columns: minmax(0, 1fr); }
-  .marcas li:first-child { grid-template-columns: minmax(0, 1fr); }
-  .marcas li:first-child img { grid-row: auto; aspect-ratio: 16 / 9; margin-bottom: 0.5rem; }
+  .marcas li:first-child { grid-template: none / minmax(0, 1fr); }
+  .marcas li:first-child img { grid-row: auto; aspect-ratio: 4 / 3; margin-bottom: 0.5rem; }
   .marcas li:first-child > :not(img) { grid-column: auto; }
 }
 

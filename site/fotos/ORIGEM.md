@@ -20,3 +20,5 @@ Baixadas em 08/12/2026 para os cartões de novos por marca (modelos parecidos, n
 `fundo-sao-paulo.jpg` não é mais usada na página atual.
 
 A licença da foto não cobre as marcas dos fabricantes que aparecem nela.
+
+`novos/*.jpg`: imagens dos celulares novos por modelo, geradas por IA (Gemini) em 30/12/2026, sem logotipo. São ilustrativas, não fotos dos aparelhos. `galaxy.jpg`, `novo-iphone.jpg` e `novo-redmi.jpg` não são mais usadas nas páginas.

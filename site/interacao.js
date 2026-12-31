@@ -55,7 +55,7 @@ formulario.addEventListener("change", () => (avisoLeitor.textContent = `Mensagem
 formulario.addEventListener("submit", (evento) => evento.preventDefault());
 atualizarPedido();
 
-/* loja: novos por marca; o aparelho mostra o que foi apontado (seminovos ficam em seminovos.html) */
+/* loja: novos por marca; o aparelho mostra o modelo escolhido no cartão apontado (seminovos ficam em seminovos.html) */
 // sem foto (antes de apontar um modelo) não há ficha: a foto repetiria a do cartão ao lado
 function escolher(mensagem, ficha, foto) {
   document.getElementById("ficha").hidden = !foto;
@@ -65,24 +65,46 @@ function escolher(mensagem, ficha, foto) {
   document.getElementById("ficha-escolhida").textContent = ficha;
 }
 
-const mensagemMarca = (marca) => `Oi! Quero um ${marca} novo. Quais modelos vocês têm?`;
-const marcas = [...document.querySelectorAll(".marcas li")];
-
-marcas.forEach((cartao) => {
-  const { marca, foto, modelos } = cartao.dataset;
+// cada modelo é "nome=foto"; escolher troca a imagem e a mensagem, e só "Pedir valor" abre o WhatsApp
+document.querySelectorAll(".marcas li").forEach((cartao) => {
+  const { marca } = cartao.dataset;
+  const modelos = cartao.dataset.modelos.split("|").map((modelo) => modelo.split("="));
+  const imagem = criarFoto(modelos[0][1], "");
   const titulo = document.createElement("strong");
   titulo.textContent = marca;
-  const links = modelos.split("|").map((modelo) => {
+  const pedir = linkZap("Pedir valor", "", "");
+  pedir.className = "botao zap";
+  let mostrar;
+  const selecionar = ([modelo, foto]) => {
     const mensagem = `Oi! Quero um ${modelo} novo. Qual o valor?`;
-    const link = linkZap(modelo, mensagem, `Pedir valor do ${modelo} novo no WhatsApp`);
-    aoApontar(link, () => escolher(mensagem, `${modelo}\nNovo`, foto));
-    return link;
-  });
-  const outro = linkZap("Outro modelo", mensagemMarca(marca), `Outro modelo de ${marca} novo: perguntar no WhatsApp`);
-  aoApontar(outro, () => escolher(mensagemMarca(marca), `${marca}\nNovo`, foto));
-  cartao.append(criarFoto(foto, `Imagem ilustrativa de um ${marca}`), titulo, ...links, outro);
-  // só o ponteiro: o foco do teclado já cai num link, que mostra a mensagem do modelo
-  cartao.addEventListener("pointerenter", () => escolher(mensagemMarca(marca), `${marca}\nNovo`, foto));
+    imagem.src = foto;
+    imagem.alt = `Imagem ilustrativa de um ${modelo}`;
+    pedir.href = linkWhatsapp(mensagem);
+    pedir.setAttribute("aria-label", `Pedir valor do ${modelo} novo no WhatsApp`);
+    mostrar = () => escolher(mensagem, `${modelo}\nNovo`, foto);
+  };
+  const grupo = document.createElement("div");
+  grupo.className = "opcoes";
+  grupo.setAttribute("role", "radiogroup");
+  grupo.setAttribute("aria-label", `Modelos de ${marca}`);
+  grupo.append(...modelos.map((modelo, i) => {
+    const opcao = document.createElement("label");
+    opcao.className = "opcao";
+    const radio = document.createElement("input");
+    Object.assign(radio, { type: "radio", name: `novo-${marca}`, defaultChecked: i === 0, autocomplete: "off" });
+    radio.addEventListener("change", () => {
+      selecionar(modelo);
+      mostrar();
+    });
+    const nome = document.createElement("span");
+    nome.textContent = modelo[0];
+    opcao.append(radio, nome);
+    return opcao;
+  }));
+  selecionar(modelos[0]);
+  const outro = linkZap("Outro modelo", `Oi! Quero um ${marca} novo. Quais modelos vocês têm?`, `Outro modelo de ${marca} novo: perguntar no WhatsApp`);
+  cartao.append(imagem, titulo, grupo, pedir, outro);
+  aoApontar(cartao, () => mostrar());
 });
 escolher("Oi! Quero um celular novo. Quais modelos vocês têm?", "", "");
 
